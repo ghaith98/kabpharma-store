@@ -1,0 +1,102 @@
+const pendingRequests = new Map();
+let lastAttempt = null;
+window.addEventListener('message', event => {
+  if (event.source !== parent || event.data?.type !== 'kab-stock-result') return;
+  const pending=pendingRequests.get(event.data.id);
+  if (!pending) return;
+  clearTimeout(pending.timer); pendingRequests.delete(event.data.id);
+  if(event.data.error) pending.reject(Object.assign(new Error(event.data.error),{code:event.data.code}));
+  else pending.resolve(event.data.result);
+});
+function rpc(method,body,mode) {
+  return new Promise((resolve,reject)=>{
+    const id=uuid();
+    const timer=setTimeout(()=>{pendingRequests.delete(id);reject(Error('لم يصل تأكيد العملية. اضغط تحديث للتحقّق قبل أي تعديل جديد.'));},65000);
+    pendingRequests.set(id,{resolve,reject,timer});
+    parent.postMessage({type:'kab-stock-request',id,method,body,mode},'*');
+  });
+}
+async function loadCloud() {
+  const rows=[];let version=null,after='',meta=null;
+  do {
+    const result=await rpc('GET',{version,after},'records');
+    if(!result.meta)return null;
+    if(meta && result.meta.packet_id!==meta.packet_id)throw Error('تغيّر المستودع أثناء التحميل. أعد التحديث.');
+    meta=result.meta;version=meta.version;rows.push(...result.rows);after=result.cursor;
+  } while(after);
+  const data=validate(decodeState(rows));
+  if(data.id!==meta.packet_id || data.version!==version)throw Error('تعذّر التحقّق من إصدار البيانات. أعد التحديث.');
+  return data;
+}
+async function cloudWrite(body) {
+  if(busy)throw Error('انتظر اكتمال الحفظ.');
+  busy=true;setStatus('جارٍ الحفظ…');
+  document.querySelectorAll('button').forEach(b=>b.disabled=true);
+  try {
+    const result=await rpc('POST',body);
+    if(result.changes){
+      const records=encodeState(state);
+      result.changes.remove.forEach(key=>records.delete(key));
+      result.changes.upsert.forEach(row=>records.set(row.key,row));
+      const next=validate(decodeState([...records.values()]));
+      if(next.id!==result.meta.packet_id || next.version!==result.meta.version)throw Error('أعد التحديث للتحقّق من الحفظ.');
+      state=next;
+    }else state=await loadCloud();
+    lastAttempt=null;setStatus('تم الحفظ');
+  }catch(error){setStatus('لم يتم تأكيد الحفظ');throw error;}
+  finally {busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);}
+}
+function writeAttempt(operation,payload) {
+  const signature=JSON.stringify({operation,...payload});
+  if(lastAttempt && lastAttempt.signature!==signature)throw Error('تحقّق من العملية السابقة بالضغط على تحديث قبل إجراء تعديل مختلف.');
+  if(!lastAttempt)lastAttempt={signature,body:{operation,...payload,version:state.version,requestId:uuid()}};
+  return lastAttempt.body;
+}
+async function saveAction(action) {
+  try {
+    await cloudWrite(writeAttempt('action',{action}));
+    modal.close();message='';render();
+  }catch(error){
+    // A rejected validation or conflict made no write. Unknown outcomes retain
+    // the request ID so retrying cannot create the same movement twice.
+    if(['INVALID','CONFLICT','EMPTY','SIZE','AUTH','ORIGIN'].includes(error.code))lastAttempt=null;
+    if(modal.open)modal.querySelector('.form-error').textContent=friendlyError(error);
+    else {message=friendlyError(error);render();}
+  }
+}
+async function openFolder() {
+  if(busy || opening)return;
+  opening=true;message='';render();
+  try {
+    await rpc('POST',{operation:'setup'});
+    const current=await loadCloud();
+    if(current)state=current;
+    else {
+      const data=freshData();
+      await rpc('POST',{operation:'import',raw:JSON.stringify(data)});
+      state=await loadCloud();
+    }
+    setStatus('');
+  }catch(error){message=friendlyError(error);}
+  finally {opening=false;render();}
+}
+async function reload() {
+  if(busy || opening)return;
+  opening=true;
+  try {state=await loadCloud();lastAttempt=null;message='';setStatus('');}
+  catch(error){message=friendlyError(error);}
+  finally {opening=false;render();}
+}
+// HTML dialogs work inside the isolated frame without granting same-origin access.
+function stockConfirm(text) {
+  return new Promise(resolve=>{
+    const dialog=document.createElement('dialog');
+    dialog.setAttribute('aria-label','تأكيد العملية');
+    dialog.innerHTML='<h2>تأكيد العملية</h2><p style="line-height:1.9;white-space:pre-line">'+escapeHTML(text)+'</p><div class="form-foot"><button type="button" data-confirm-yes class="primary">تأكيد</button><button type="button" data-confirm-no>إلغاء</button></div>';
+    const finish=value=>{dialog.close();dialog.remove();resolve(value);};
+    dialog.querySelector('[data-confirm-yes]').onclick=()=>finish(true);
+    dialog.querySelector('[data-confirm-no]').onclick=()=>finish(false);
+    dialog.addEventListener('cancel',event=>{event.preventDefault();finish(false);});
+    document.body.append(dialog);dialog.showModal();
+  });
+}

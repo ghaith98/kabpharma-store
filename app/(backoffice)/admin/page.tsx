@@ -414,6 +414,11 @@ export default function AdminDashboardPage() {
 
   const quickActions = [
     {
+      href: "/admin/stock", title: "Kab-Stock · المستودع",
+      description: "Warehouse inventory, movements, sales categories and profits.",
+      icon: FiBox, classes: "bg-emerald-50 text-emerald-800 ring-emerald-100",
+    },
+    {
       href: "/admin/finance",
       title: "KAB Finance · المحاسبة",
       description: "Pharmacies, invoices, receipts and accounting reports.",

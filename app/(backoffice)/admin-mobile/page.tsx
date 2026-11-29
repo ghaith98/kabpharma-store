@@ -211,7 +211,7 @@ export default function AdminMobilePage() {
   const navigationGroups = [
     {
       title: "Accounting",
-      links: [{href: "/admin/finance", title: "KAB Finance · المحاسبة", icon: "📒"}],
+      links: [{href: "/admin/finance", title: "KAB Finance · المحاسبة", icon: "📒"}, {href: "/admin/stock", title: "Kab-Stock · المستودع", icon: "📦"}],
     },
     {
       title: "Orders",

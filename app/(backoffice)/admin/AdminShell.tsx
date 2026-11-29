@@ -43,7 +43,7 @@ type NavigationGroup = {
 const navigationGroups: NavigationGroup[] = [
   {
     title: "Accounting",
-    links: [{ href: "/admin/finance", label: "KAB Finance", icon: FiCreditCard }],
+    links: [{ href: "/admin/finance", label: "KAB Finance", icon: FiCreditCard }, { href: "/admin/stock", label: "Kab-Stock", icon: FiCreditCard }],
   },
   {
     title: "Orders",
