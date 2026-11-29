@@ -154,3 +154,34 @@ const engineText=fs.readFileSync(new URL('../lib/finance/engine.mjs',import.meta
 const noteBranch=text=>text.slice(text.indexOf('  if (["rep_note", "rep_note_delete"]'),text.indexOf('  if (action.type === "exchange_note"'));
 assert.equal(noteBranch(template),noteBranch(engineText));
 console.log('PASS: note creation/edit/delete, authorization, persistence, financial isolation and remaining-balance sorting with combined filters.');
+
+const formatNoteSource=ui.slice(ui.indexOf('function kabFormatNoteNumbers('),ui.indexOf('function KabNoteText('));
+const formatNote=vm.runInNewContext('('+formatNoteSource.trim()+')');
+for (const [input, expected] of [
+ ['1000000','1,000,000'], ['المبلغ 1000000 والباقي 25000','المبلغ 1,000,000 والباقي 25,000'],
+ ['1,000,000','1,000,000'], ['1234567.50','1,234,567.50'], ['١٠٠٠٠٠٠','١,٠٠٠,٠٠٠'],
+ ['۰۱۲۳۴۵۶۷۸۹','۰۱۲۳۴۵۶۷۸۹'], ['0930123456','0930123456'],
+ ['26/11/2026','26/11/2026'], ['2026-11-26','2026-11-26'],
+ ['1000000000000000000000','1,000,000,000,000,000,000,000'], ['مرحبا\n1000','مرحبا\n1,000']
+]) {assert.equal(formatNote(input),expected);assert.equal(formatNote(expected),expected);}
+console.log('PASS: automatic note number grouping, Arabic digits, decimals, identifiers and exact large-number preservation.');
+
+let typedNote='';
+for(const digit of '1000000') typedNote=formatNote(typedNote+digit);
+assert.equal(typedNote,'1,000,000');
+const noteComponentSource=ui.slice(ui.indexOf('function KabNoteText('),ui.indexOf('function KabDateInput('));
+const noteContext={Me:{useRef:()=>({current:false})},kabFormatNoteNumbers:formatNote,kabH:(tag,props)=>props,
+ document:{activeElement:null},requestAnimationFrame:callback=>callback()};
+const noteComponent=vm.runInNewContext('('+noteComponentSource.trim()+')',noteContext);
+function editNote(before,raw,cursor,inputType){
+ let saved, selection;
+ const node={value:raw,selectionStart:cursor,selectionEnd:cursor,isConnected:true,setSelectionRange:(...args)=>{selection=args;}};
+ noteContext.document.activeElement=node;
+ noteComponent({value:before,onChange:value=>{saved=value;}}).onChange({target:node,nativeEvent:{inputType}});
+ return {saved,selection};
+}
+assert.equal(editNote('1,000','1,0000',6,'insertText').saved,'10,000');
+assert.equal(editNote('1,000','1000',1,'deleteContentBackward').saved,'000');
+assert.equal(editNote('1,234','1234',1,'deleteContentForward').saved,'134');
+assert.deepEqual(Array.from(editNote('1,000,000','1,0200,000',4,'insertText').selection),[4,4]);
+console.log('PASS: live note input, separator deletion and cursor restoration.');

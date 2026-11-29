@@ -124,7 +124,7 @@
 .k5-paper-table th:nth-child(2){width:26%}
 .k5-paper-table th:nth-child(3){width:8%}
 .k5-paper-table th:nth-child(4),.k5-paper-table th:nth-child(5){width:6%}
-.k5-paper-table td:nth-child(2){text-align:right;font-weight:600}
+.k5-paper-table td:nth-child(2){text-align:right;font-weight:600;white-space:normal}
 .k5-paper-table td:not(:nth-child(2)){font-variant-numeric:tabular-nums}
 .k5-paper-currency{text-align:right;font-size:8pt;color:#333;margin-top:-1mm}
 .k5-inline-return{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;background:#fff9f5;border:1px solid #ead6ca;border-radius:9px}
@@ -1029,6 +1029,52 @@ function KabSelect({value, onChange, options, placeholder, disabled, required, m
 function KabText({value, onChange, ...props}) {
   return kabH("textarea", {...props, value: value || "", onChange: event => onChange(event.target.value)});
 }
+// Group amounts as text: never round or convert large values through Number.
+function kabFormatNoteNumbers(text) {
+  return String(text || "").replace(/(?<![\p{L}\p{N}_/.:\-])[0-9٠-٩۰-۹][0-9٠-٩۰-۹,٬]*(?:[.٫][0-9٠-٩۰-۹]+)?(?![\p{L}\p{N}_/.:\-])/gu, token => {
+    const parts = token.split(/([.٫])/);
+    const integer = parts[0].replace(/[,٬]/g, "");
+    // Preserve leading-zero identifiers such as mobile numbers.
+    if (/^[0٠۰]/.test(integer) && integer.length > 1) return token;
+    parts[0] = integer.replace(/\B(?=([0-9٠-٩۰-۹]{3})+(?![0-9٠-٩۰-۹]))/g, ",");
+    return parts.join("");
+  });
+}
+function KabNoteText({value, onChange, ...props}) {
+  const composing = Me.useRef(false);
+  const change = event => {
+    const node = event.target;
+    let raw = node.value, start = node.selectionStart, end = node.selectionEnd;
+    if (composing.current || event.nativeEvent?.isComposing) {onChange(raw); return;}
+    // Backspace/Delete on a separator should remove a digit instead of getting stuck.
+    const type = event.nativeEvent?.inputType;
+    if (start === end && String(value || "").length === raw.length + 1) {
+      if (type === "deleteContentBackward" && /[,٬]/.test(String(value)[start] || "") && start > 0) {
+        raw = raw.slice(0, start - 1) + raw.slice(start); start--; end = start;
+      } else if (type === "deleteContentForward" && /[,٬]/.test(String(value)[start] || "")) {
+        raw = raw.slice(0, start) + raw.slice(start + 1);
+      }
+    }
+    const formatted = kabFormatNoteNumbers(raw);
+    const offset = position => {
+      const count = raw.slice(0, position).replace(/[,٬]/g, "").length;
+      let seen = 0, i = 0;
+      while (i < formatted.length && seen < count) {
+        if (!/[,٬]/.test(formatted[i])) seen++;
+        i++;
+      }
+      return i;
+    };
+    const selection = [offset(start), offset(end)];
+    onChange(formatted);
+    requestAnimationFrame(() => {
+      if (node.isConnected && document.activeElement === node) node.setSelectionRange(...selection);
+    });
+  };
+  return kabH("textarea", {...props, value: value || "", onChange: change,
+    onCompositionStart: () => {composing.current = true;},
+    onCompositionEnd: event => {composing.current = false; change(event);}});
+}
 function KabDateInput({value, onChange, required, label}) {
   const iso = kabTryNumber(() => kabReadDate(value)) || "";
   return kabH("div", {className: "k5-date-field"},
@@ -1426,7 +1472,7 @@ function Wi({transport, onLock}) {
       } else if (type === "rep") {
         action = {type, payload: {...form, repRate: kabPercent(form.repRate), distRate: kabPercent(form.distRate), collectorRate: kabPercent(form.collectorRate)}};
       } else if (type === "rep_note" || type === "exchange_note") {
-        action = {type, payload: form};
+        action = {type, payload: type === "rep_note" ? {...form, text: kabFormatNoteNumbers(form.text)} : form};
       } else if (type === "settings") {
         action = {type, payload: {...form, closedThrough: form.closedThrough ? kabReadDate(form.closedThrough) : ""}};
       } else {
@@ -2039,15 +2085,15 @@ function Wi({transport, onLock}) {
       kabH("h3", null, state.reps.find(person => person.id === form.personId)?.name),
       personNotes(form.personId).length ? personNotes(form.personId).map(note => kabH("section", {
         key: note.id, style: {borderBottom: "1px solid #ddd", padding: "12px 0"}},
-        kabH("p", {style: {whiteSpace: "pre-wrap", overflowWrap: "anywhere"}}, note.text),
+        kabH("p", {style: {whiteSpace: "pre-wrap", overflowWrap: "anywhere"}}, kabFormatNoteNumbers(note.text)),
         kabH("div", {className: "k5-actions"},
-          button("تعديل", () => open("rep_note", {...note})),
+          button("تعديل", () => open("rep_note", {...note, text: kabFormatNoteNumbers(note.text)})),
           button("حذف", () => deletePersonNote(note), {danger: true, disabled: busy}))))
         : kabH("p", null, "لا توجد ملاحظات."),
       button("إضافة ملاحظة", () => open("rep_note", {personId: form.personId, text: ""}), {primary: true}));
     if (type === "rep_note") return kabH(Me.Fragment, null,
       field("الاسم", select(form, "personId", peopleOptions(state.reps.filter(person => !person.archived), form.personId), "اختر الاسم", {required: true})),
-      field("الملاحظة", kabH(KabText, {value: form.text, required: true, maxLength: 10000,
+      field("الملاحظة", kabH(KabNoteText, {value: form.text, required: true, maxLength: 10000,
         onChange: text => update("text", text)})),
       kabH("p", {className: "k5-hint k5-wide"}, "ملاحظة للرجوع إليها فقط، لا تؤثر على الأرصدة أو العمولات."));
     if (type === "product") return productForm(form);
