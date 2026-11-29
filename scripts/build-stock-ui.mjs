@@ -55,6 +55,7 @@ html=html.replace(tail,"render();\nvoid reload();\n</script>");
 html=html.replaceAll('confirm(', 'await stockConfirm(');
 html=html.replace("document.addEventListener('click', event => {", "document.addEventListener('click', async event => {");
 html=html.replace('<meta name="viewport"',`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport"`);
+html=html.replace('</head>','<style id="kab-stock-presentation">'+fs.readFileSync(new URL('presentation.css',dir),'utf8')+'</style></head>');
 if(/showDirectoryPicker|createWritable|getFileHandle|localStorage|indexedDB/.test(html))throw Error('Local filesystem storage remains in cloud Stock');
 new vm.Script(html.split("<script>")[1].split('</script>')[0]);
 fs.writeFileSync(new URL('ui.json',dir),JSON.stringify({html}));

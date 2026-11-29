@@ -106,7 +106,7 @@
 .k5-invoice-totals bdi{display:block;text-align:right}
 .k5-view-actions{margin-bottom:9px}
 .k5-view-sheet{background:#edf3ef;border:1px solid #dfeae3;border-radius:7px;padding:10px;overflow:auto}
-.k5-view-sheet .k5-paper{width:141mm;color:#111;display:flex;flex-direction:column;gap:3mm;font-family:Arial,Tahoma,sans-serif;font-size:11pt;line-height:1.4}
+.k5-view-sheet .k5-paper{width:144mm;color:#111;display:flex;flex-direction:column;gap:3mm;font-family:Arial,Tahoma,sans-serif;font-size:11pt;line-height:1.4}
 .k5-paper{font-size:11pt}
 .k5-paper,.k5-paper *{color:#111!important}
 .k5-paper-header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:3mm;border-bottom:1px solid #111;gap:5mm}
@@ -121,12 +121,14 @@
 .k5-paper-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:10pt;line-height:1.4;color:#111}
 .k5-paper-table th,.k5-paper-table td{border:.5px solid #888;padding:1.7mm .2mm;overflow-wrap:anywhere;vertical-align:middle}
 .k5-paper-table th{background:#f2f2f2;color:#111;font-weight:bold;white-space:normal;overflow-wrap:normal}
-.k5-paper-table th:first-child{width:3.5%}
-.k5-paper-table th:nth-child(2){width:44.5%}
-.k5-paper-table th:nth-child(3){width:9%}
-.k5-paper-table th:nth-child(4),.k5-paper-table th:nth-child(5){width:5%}
-.k5-paper-table th:nth-child(6),.k5-paper-table th:nth-child(7){width:10%}
-.k5-paper-table th:nth-child(8){width:13%}
+/* Use the side margins to widen every column; give the offer extra space. */
+.k5-paper-table th:first-child{width:3.463158%}
+.k5-paper-table th:nth-child(2){width:44.031579%}
+.k5-paper-table th:nth-child(3){width:8.905263%}
+.k5-paper-table th:nth-child(4){width:4.947368%}
+.k5-paper-table th:nth-child(5){width:6%}
+.k5-paper-table th:nth-child(6),.k5-paper-table th:nth-child(7){width:9.894737%}
+.k5-paper-table th:nth-child(8){width:12.863158%}
 .k5-paper-table td:nth-child(2){text-align:right;font-weight:600;white-space:nowrap}
 .k5-paper-table td:not(:nth-child(2)){font-variant-numeric:tabular-nums}
 .k5-paper-currency{text-align:right;font-size:10pt;color:#333;margin-top:-1mm}
@@ -149,7 +151,7 @@
 .k5-paper-grand bdi{display:block;max-width:100%;overflow-wrap:anywhere}
 .k5-paper-note{text-align:right}
 .k5-paper-thanks{text-align:center;border-top:.5px solid #aaa;padding-top:2mm;margin-top:4mm;font-size:11pt}
-#kab5-print-root{position:absolute;left:-20000px;top:0;width:148mm;height:209mm;padding:3.5mm;overflow:hidden;background:white}
+#kab5-print-root{position:absolute;left:-20000px;top:0;width:148mm;height:209mm;padding:3.5mm 2mm;overflow:hidden;background:white}
 #kab5-print-root .k5-paper{transform-origin:top right}
 @page{size:A5 portrait;margin:0}
 @media print{
