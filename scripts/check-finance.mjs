@@ -314,3 +314,20 @@ for(const scenario of [publicDebt,publicCredit,samePublic]) {
  assert.equal(debtTotal(scenario),scenario.docs.flatMap(d=>d.entries).filter(e=>e.account==='1200'&&e.party===party).reduce((sum,e)=>sum+e.debit-e.credit,0));
 }
 console.log('PASS: positive debt / negative credit convention, 5000+3000=8000, existing balances retained and no repeat prior balance.');
+// Regression: a prior-balance correction does not move inventory and may be
+// dated before an unrelated later transaction, without disabling closed periods
+// or the chronology guard for actual stock documents.
+const futureState=applyAction(base,{type:'document',payload:{...salePayload,date:'2026-11-25'}},'test-admin');
+const backdatedBalance=priorDebt(futureState,'3000');
+assert.equal(debtTotal(backdatedBalance),13000);
+const datedSales=backdatedBalance.docs.filter(d=>d.kind==='sale');
+const earlierSale=datedSales.find(d=>d.date==='2026-11-22');
+assert.equal(projectState(backdatedBalance).bills.get(earlierSale.id).previousBalance,3000);
+assert.equal(projectState(backdatedBalance).bills.get(futureState.docs.at(-1).id).previousBalance,8000);
+const backdatedCredit=priorDebt(futureState,'-1000');
+assert.equal(debtTotal(backdatedCredit),9000);
+assert.deepEqual(backdatedBalance.docs.filter(d=>d.kind==='party_opening').flatMap(d=>d.moves),[]);
+validateState(backdatedBalance);
+assert.throws(()=>applyAction(futureState,{type:'document',payload:{kind:'opening',date:'2026-11-22',lines:[{product,qty:1,price:100}]}},'test-admin'),/آخر حركة/);
+assert.throws(()=>priorDebt({...futureState,settings:{...futureState.settings,closedThrough:'2026-11-22'}},'3000'),/مغلقة/);
+console.log('PASS: manual prior balance before later transactions, correct historical totals, stock chronology retained and closed periods protected.');
