@@ -106,7 +106,7 @@
 .k5-invoice-totals bdi{display:block;text-align:right}
 .k5-view-actions{margin-bottom:9px}
 .k5-view-sheet{background:#edf3ef;border:1px solid #dfeae3;border-radius:7px;padding:10px;overflow:auto}
-.k5-view-sheet .k5-paper{width:136mm;color:#111;display:flex;flex-direction:column;gap:3mm;font-family:Arial,Tahoma,sans-serif;font-size:11pt;line-height:1.4}
+.k5-view-sheet .k5-paper{width:141mm;color:#111;display:flex;flex-direction:column;gap:3mm;font-family:Arial,Tahoma,sans-serif;font-size:11pt;line-height:1.4}
 .k5-paper{font-size:11pt}
 .k5-paper,.k5-paper *{color:#111!important}
 .k5-paper-header{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:3mm;border-bottom:1px solid #111;gap:5mm}
@@ -119,12 +119,14 @@
 .k5-paper-contact{display:grid;grid-template-columns:1.2fr 1fr;gap:2mm 5mm;direction:rtl;text-align:right;padding:1mm 0}
 .k5-paper-contact>div:last-child{grid-column:1/-1}
 .k5-paper-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:10pt;line-height:1.4;color:#111}
-.k5-paper-table th,.k5-paper-table td{border:.5px solid #888;padding:1.7mm .8mm;overflow-wrap:anywhere;vertical-align:middle}
+.k5-paper-table th,.k5-paper-table td{border:.5px solid #888;padding:1.7mm .2mm;overflow-wrap:anywhere;vertical-align:middle}
 .k5-paper-table th{background:#f2f2f2;color:#111;font-weight:bold;white-space:normal;overflow-wrap:normal}
-.k5-paper-table th:first-child{width:4%}
-.k5-paper-table th:nth-child(2){width:38%}
-.k5-paper-table th:nth-child(3){width:8%}
-.k5-paper-table th:nth-child(4),.k5-paper-table th:nth-child(5){width:6%}
+.k5-paper-table th:first-child{width:3.5%}
+.k5-paper-table th:nth-child(2){width:44.5%}
+.k5-paper-table th:nth-child(3){width:9%}
+.k5-paper-table th:nth-child(4),.k5-paper-table th:nth-child(5){width:5%}
+.k5-paper-table th:nth-child(6),.k5-paper-table th:nth-child(7){width:10%}
+.k5-paper-table th:nth-child(8){width:13%}
 .k5-paper-table td:nth-child(2){text-align:right;font-weight:600;white-space:nowrap}
 .k5-paper-table td:not(:nth-child(2)){font-variant-numeric:tabular-nums}
 .k5-paper-currency{text-align:right;font-size:10pt;color:#333;margin-top:-1mm}
@@ -147,7 +149,7 @@
 .k5-paper-grand bdi{display:block;max-width:100%;overflow-wrap:anywhere}
 .k5-paper-note{text-align:right}
 .k5-paper-thanks{text-align:center;border-top:.5px solid #aaa;padding-top:2mm;margin-top:4mm;font-size:11pt}
-#kab5-print-root{position:absolute;left:-20000px;top:0;width:148mm;height:209mm;padding:6mm;overflow:hidden;background:white}
+#kab5-print-root{position:absolute;left:-20000px;top:0;width:148mm;height:209mm;padding:3.5mm;overflow:hidden;background:white}
 #kab5-print-root .k5-paper{transform-origin:top right}
 @page{size:A5 portrait;margin:0}
 @media print{
@@ -868,6 +870,13 @@ function Qi(state, action, actor, replay) {
   state = kabRemoveOldExchanges(state);
   const payload = action.payload || {};
   if (!state.members.some(person => person.email.toLowerCase() === actor.toLowerCase())) throw Error("لا توجد صلاحية.");
+  if (action.type === "sale_with_prior_debt_balance") {
+    // New input convention: positive = debt, negative = customer credit.
+    // Retain the older action's convention for any already-open older clients.
+    return Qi(state, {type: "sale_with_previous_balance", payload: {
+      ...payload, previousBalance: String(-kabSignedBalance(payload.previousBalance))
+    }}, actor);
+  }
   if (action.type === "sale_with_previous_balance") {
     if (!state.members.some(person => person.email.toLowerCase() === actor.toLowerCase() && person.role === "admin")) throw Error("تعديل الرصيد السابق للإدارة فقط.");
     const document = payload.document;
@@ -1521,7 +1530,7 @@ function Wi({transport, onLock}) {
     try {
       let action;
       if (type === "legacy_balance_edit") {
-        const signed = kabSignedBalance(form.balance);
+        const signed = -kabSignedBalance(form.balance);
         if (!signed) throw Error("لإزالة الرصيد القديم، استخدم زر الحذف.");
         action = {type: "document_edit", payload: {id: doc.id, reason: "تصحيح الرصيد القديم", document: {
           ...ji(doc), date: kabReadDate(form.date), total: Math.abs(signed), reverse: signed > 0,
@@ -1607,7 +1616,7 @@ function Wi({transport, onLock}) {
         action = doc
           ? {type: "document_edit", payload: {id: doc.id, reason: "تعديل المستند", document, receipt, returning}}
           : type === "sale" && form.legacyBalanceTouched && form.includePreviousBalance !== false
-            ? {type: "sale_with_previous_balance", payload: {document, previousBalance: form.legacyBalance}}
+            ? {type: "sale_with_prior_debt_balance", payload: {document, previousBalance: form.legacyBalance}}
             : {type: "document", payload: document};
       }
       if (await save(action)) setModal(null);
@@ -1734,7 +1743,7 @@ function Wi({transport, onLock}) {
         kabH(KabSection, {title: "الأرصدة القديمة المسجّلة"},
           kabH(KabTable, {headers: ["التاريخ", "الرصيد القديم", "البيان", ""],
             rows: state.docs.filter(item => item.kind === "party_opening" && item.source?.legacyBalanceImport && item.party?.id === party.id).map(item => {
-              const signed = -item.entries.filter(entry => entry.account === "1200" && entry.party === party.id)
+              const signed = item.entries.filter(entry => entry.account === "1200" && entry.party === party.id)
                 .reduce((sum, entry) => sum + entry.debit - entry.credit, 0);
               return [item.id, kabDisplayDate(item.date), kabFmt(signed), item.note,
                 admin && kabH("div", {className: "k5-actions"},
@@ -1999,7 +2008,7 @@ function Wi({transport, onLock}) {
     const legacyBalance = !doc && form.legacyBalanceTouched && form.includePreviousBalance !== false
       ? kabTryNumber(() => kabSignedBalance(form.legacyBalance)) : 0;
     const prior = form.includePreviousBalance !== false
-      ? (!doc && form.legacyBalanceTouched ? -(legacyBalance || 0) : previousBalance) : 0;
+      ? (!doc && form.legacyBalanceTouched ? (legacyBalance || 0) : previousBalance) : 0;
     const returnAmount = form.adjustmentMode === "return"
       ? kabReturnItems(doc, state.docs, form.returnLines).reduce((sum, item) => sum + item.value, 0) : 0;
     function textOrder() {
@@ -2100,13 +2109,13 @@ function Wi({transport, onLock}) {
       form.adjustmentMode === "return" && kabH("div", {className: "k5-wide k5-inline-return"}, returnForm(form, doc, true)),
       check(form, "includePreviousBalance", "إضافة الرصيد السابق"),
       field("الرصيد السابق", kabH(KabInput, {
-        value: !doc && form.legacyBalanceTouched ? form.legacyBalance : kabFmt(-previousBalance),
+        value: !doc && form.legacyBalanceTouched ? form.legacyBalance : kabFmt(previousBalance),
         readOnly: !!doc, disabled: form.includePreviousBalance === false, dir: "ltr", inputMode: "text",
         onChange: value => setModal(current => ({...current, form: {...current.form,
           legacyBalance: value, legacyBalanceTouched: true}}))
       }), {hint: doc ? "الرصيد السابق محسوب من الحركات المسجّلة."
-        : form.legacyBalanceTouched ? "هذا هو كامل الرصيد قبل الفاتورة الجديدة: السالب دين على الصيدلية والموجب رصيد لصالحها."
-        : "الرصيد قبل هذه الفاتورة: السالب دين والموجب رصيد للصيدلية. يمكنك إدخال الرصيد السابق الصحيح يدوياً."}),
+        : form.legacyBalanceTouched ? "هذا هو كامل الرصيد قبل الفاتورة الجديدة: الموجب دين على الصيدلية والسالب رصيد لصالحها."
+        : "الرصيد قبل هذه الفاتورة: الموجب دين والسالب رصيد للصيدلية. يمكنك إدخال الرصيد السابق الصحيح يدوياً."}),
       noteField(form),
       totals && kabH("div", {className: "k5-wide k5-invoice-totals"},
         kabH("span", null, "قيمة الفاتورة ", kabH("bdi", null, kabFmt(totals.gross))),
@@ -2174,7 +2183,7 @@ function Wi({transport, onLock}) {
     if (type === "legacy_balance_edit") return kabH(Me.Fragment, null,
       kabH("strong", {className: "k5-wide"}, kabPartyLabel(doc.party)), dateField(form),
       field("الرصيد القديم", input(form, "balance", {required: true, dir: "ltr"}),
-        {hint: "السالب دين على الصيدلية والموجب رصيد لصالحها. سيتم إعادة حساب الحركات التالية."}));
+        {hint: "الموجب دين على الصيدلية والسالب رصيد لصالحها. سيتم إعادة حساب الحركات التالية."}));
     if (type === "rep_notes") return kabH("div", {className: "k5-wide"},
       kabH("h3", null, state.reps.find(person => person.id === form.personId)?.name),
       personNotes(form.personId).length ? personNotes(form.personId).map(note => kabH("section", {

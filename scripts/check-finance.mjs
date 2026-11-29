@@ -300,3 +300,17 @@ const targetBefore=structuredClone(base);
 assert.throws(()=>applyAction(base,{type:'sale_with_previous_balance',payload:{previousBalance:'-1000',document:{...salePayload,lines:[]}}},'test-admin'));
 assert.deepEqual(base,targetBefore);
 console.log('PASS: complete prior-balance input, automatic same balance without duplication, zero, credit/debt transitions, invoice replay and ledger reconciliation.');
+// Current public convention: positive prior balance is debt; negative is credit.
+const priorDebt=(s,amount)=>applyAction(s,{type:'sale_with_prior_debt_balance',payload:{document:salePayload,previousBalance:amount}},'test-admin');
+const publicDebt=priorDebt(base,'3000');assert.equal(debtTotal(publicDebt),8000);
+assert.equal(projectState(publicDebt).bills.get(publicDebt.docs.at(-1).id).previousBalance,3000);
+const publicCredit=priorDebt(base,'-1000');assert.equal(debtTotal(publicCredit),4000);
+const samePublic=priorDebt(publicDebt,'8000');assert.equal(debtTotal(samePublic),13000);
+assert.equal(samePublic.docs.filter(d=>d.kind==='party_opening').length,1);
+assert.equal(debtTotal(priorDebt(publicCredit,'4000')),9000);
+assert.equal(debtTotal(priorDebt(publicDebt,'0')),5000);
+for(const scenario of [publicDebt,publicCredit,samePublic]) {
+ validateState(scenario);
+ assert.equal(debtTotal(scenario),scenario.docs.flatMap(d=>d.entries).filter(e=>e.account==='1200'&&e.party===party).reduce((sum,e)=>sum+e.debit-e.credit,0));
+}
+console.log('PASS: positive debt / negative credit convention, 5000+3000=8000, existing balances retained and no repeat prior balance.');
