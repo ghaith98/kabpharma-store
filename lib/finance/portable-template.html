@@ -119,7 +119,7 @@
 .k5-paper-contact>div:last-child{grid-column:1/-1}
 .k5-paper-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;font-size:8pt;line-height:1.4;color:#111}
 .k5-paper-table th,.k5-paper-table td{border:.5px solid #888;padding:1.7mm .8mm;overflow-wrap:anywhere;vertical-align:middle}
-.k5-paper-table th{background:#f2f2f2;color:#111;font-weight:bold}
+.k5-paper-table th{background:#f2f2f2;color:#111;font-weight:bold;white-space:normal;overflow-wrap:normal}
 .k5-paper-table th:first-child{width:4%}
 .k5-paper-table th:nth-child(2){width:38%}
 .k5-paper-table th:nth-child(3){width:8%}
@@ -520,6 +520,15 @@ function kabMoney(value, label = "المبلغ") {
   return amount;
 }
 
+// Positive input is customer credit; negative input is customer debt.
+function kabSignedBalance(value) {
+  const text = kabDigits(value).trim();
+  const sign = text.startsWith("-") ? -1 : 1;
+  const unsigned = /^[+-]/.test(text) ? text.slice(1) : text;
+  if (text && !unsigned.trim()) throw Error("أدخل مبلغ الرصيد بعد الإشارة.");
+  return sign * kabMoney(unsigned, "الرصيد القديم");
+}
+
 function kabPercent(value) {
   const text = kabDigits(value).trim().replace(/[٫,]/g, ".");
   if (!text) return 0;
@@ -662,7 +671,19 @@ function kabProject(state) {
     } else if (doc.kind === "party_opening") {
       const change = doc.entries.filter(entry => entry.account === "1200" && entry.party === id)
         .reduce((sum, entry) => sum + entry.debit - entry.credit, 0);
-      if (change < 0) credit(customer, {amount: -change, date: doc.date, cash: false});
+      if (doc.source?.balanceCorrection) {
+        if (change < 0) collect(customer, {amount: -change, date: doc.date, cash: false});
+        else {
+          let debt = change;
+          for (const lot of customer.wallet) {
+            const used = Math.min(debt, lot.amount);
+            debt -= used; lot.amount -= used;
+            if (!debt) break;
+          }
+          customer.wallet = customer.wallet.filter(lot => lot.amount > 0);
+          customer.opening += debt;
+        }
+      } else if (change < 0) credit(customer, {amount: -change, date: doc.date, cash: false});
       else customer.opening += change;
     } else if (doc.kind === "return_credit") {
       const bill = bills.get(doc.invoice);
@@ -846,6 +867,45 @@ function Qi(state, action, actor, replay) {
   state = kabRemoveOldExchanges(state);
   const payload = action.payload || {};
   if (!state.members.some(person => person.email.toLowerCase() === actor.toLowerCase())) throw Error("لا توجد صلاحية.");
+  if (action.type === "sale_with_previous_balance") {
+    if (!state.members.some(person => person.email.toLowerCase() === actor.toLowerCase() && person.role === "admin")) throw Error("تعديل الرصيد السابق للإدارة فقط.");
+    const document = payload.document;
+    if (!document || document.kind !== "sale" || !document.salesWorkflow || document.includePreviousBalance === false) throw Error("اختر فاتورة مبيعات مع الرصيد السابق.");
+    const target = kabSignedBalance(payload.previousBalance);
+    const before = kabProject({...state, docs: state.docs.filter(doc => doc.date <= document.date)}).parties.get(document.party);
+    const current = before ? before.wallet.reduce((sum, lot) => sum + lot.amount, 0)
+      - before.opening - before.bills.reduce((sum, bill) => sum + bill.remaining, 0) : 0;
+    const difference = target - current;
+    if (!difference) return Qi(state, {type: "document", payload: document}, actor);
+    // Record only the difference needed to make the prior balance equal the user's input.
+    // The correction is independent of invoice replay and is committed atomically with it.
+    const corrected = Qi(state, {type: "legacy_balance", payload: {
+      date: document.date, party: document.party, legacyBalance: String(difference)
+    }}, actor);
+    const correction = corrected.docs.at(-1);
+    correction.source.balanceCorrection = true;
+    correction.note = correction.source.note = "تسوية الرصيد السابق قبل الفاتورة";
+    return Qi(corrected, {type: "document", payload: document}, actor);
+  }
+  if (["sale_with_opening", "legacy_balance"].includes(action.type)) {
+    if (!state.members.some(person => person.email.toLowerCase() === actor.toLowerCase() && person.role === "admin")) throw Error("إدخال الرصيد القديم للإدارة فقط.");
+    const document = payload.document;
+    if (action.type === "sale_with_opening" && (!document || document.kind !== "sale" || !document.salesWorkflow)) throw Error("اختر فاتورة مبيعات.");
+    const signed = kabSignedBalance(payload.legacyBalance);
+    if (!signed) {
+      if (!document) throw Error("أدخل رصيداً قديماً غير صفري.");
+      return Qi(state, {type: "document", payload: document}, actor);
+    }
+    if (document?.includePreviousBalance === false) throw Error("فعّل إضافة الرصيد السابق لإدخال رصيد قديم.");
+    // Both documents are committed by the existing single atomic workspace save.
+    // The imported balance is independent and is never replayed with the invoice.
+    const withOpening = Qi(state, {type: "document", payload: {
+      kind: "party_opening", date: document?.date || payload.date, party: document?.party || payload.party,
+      total: Math.abs(signed), reverse: signed > 0, legacyBalanceImport: true,
+      note: "رصيد قديم غير مسجّل — " + (signed < 0 ? "دين على الصيدلية" : "رصيد لصالح الصيدلية")
+    }}, actor);
+    return document ? Qi(withOpening, {type: "document", payload: document}, actor) : withOpening;
+  }
   if (["rep_note", "rep_note_delete"].includes(action.type)) {
     if (!state.members.some(person => person.email.toLowerCase() === actor.toLowerCase() && person.role === "admin")) throw Error("القسم خاص بالإدارة.");
     const notes = state.repNotes || [];
@@ -1000,7 +1060,7 @@ const kabLineProduct = product => ({
   netPrice: kabProductNetPrice(product), useNet: false, netPriceTarget: "pharmacy"
 });
 const kabModalTitles = {
-  rep_note: "إضافة أو تعديل ملاحظة", rep_notes: "ملاحظات الشخص",
+  legacy_balance_edit: "تعديل الرصيد القديم", rep_note: "إضافة أو تعديل ملاحظة", rep_notes: "ملاحظات الشخص",
   product: "بيانات المنتج", party: "بيانات الحساب", rep: "بيانات المندوب والموزّع والمحصّل",
   sale: "فاتورة المبيعات", receipt: "تسجيل دفعة",
   sale_return: "إضافة مرتجع", exchange_note: "فاتورة تبديل", return_credit: "تطبيق رصيد مرتجع", expense: "بيانات المصروف", journal: "قيد يومية", settings: "إعدادات الشركة"
@@ -1380,7 +1440,7 @@ function Wi({transport, onLock}) {
     open("sale", {
       date: kabToday(), party, rep: state.parties.find(item => item.id === party)?.rep || "",
       distributor: "", paymentPreference: "", lines: [kabBlankLine()], discountMode: "amount", discountValue: "",
-      includePreviousBalance: true, note: ""
+      includePreviousBalance: true, legacyBalance: "", legacyBalanceTouched: false, note: ""
     });
   }
   function newReceipt(party = "", invoice = "") {
@@ -1459,7 +1519,14 @@ function Wi({transport, onLock}) {
     const {type, form, doc} = modal;
     try {
       let action;
-      if (type === "product") {
+      if (type === "legacy_balance_edit") {
+        const signed = kabSignedBalance(form.balance);
+        if (!signed) throw Error("لإزالة الرصيد القديم، استخدم زر الحذف.");
+        action = {type: "document_edit", payload: {id: doc.id, reason: "تصحيح الرصيد القديم", document: {
+          ...ji(doc), date: kabReadDate(form.date), total: Math.abs(signed), reverse: signed > 0,
+          note: "رصيد قديم غير مسجّل — " + (signed < 0 ? "دين على الصيدلية" : "رصيد لصالح الصيدلية")
+        }}};
+      } else if (type === "product") {
         action = {type, payload: {
           ...form, kind: "finished", active: true, min: 0, unit: form.unit.trim(),
           price: kabMoney(form.price, "سعر الصيدلي"), publicPrice: kabMoney(form.publicPrice, "سعر العموم")
@@ -1538,7 +1605,9 @@ function Wi({transport, onLock}) {
         }
         action = doc
           ? {type: "document_edit", payload: {id: doc.id, reason: "تعديل المستند", document, receipt, returning}}
-          : {type: "document", payload: document};
+          : type === "sale" && form.legacyBalanceTouched && form.includePreviousBalance !== false
+            ? {type: "sale_with_previous_balance", payload: {document, previousBalance: form.legacyBalance}}
+            : {type: "document", payload: document};
       }
       if (await save(action)) setModal(null);
     } catch (failure) {
@@ -1661,6 +1730,16 @@ function Wi({transport, onLock}) {
           kabH("div", {className: "k5-metrics"},
             kabH(KabMetric, {label: "المتبقي على الحساب", amount: totals.outstanding}),
             kabH(KabMetric, {label: "الرصيد الإضافي", amount: totals.credit}))),
+        kabH(KabSection, {title: "الأرصدة القديمة المسجّلة"},
+          kabH(KabTable, {headers: ["التاريخ", "الرصيد القديم", "البيان", ""],
+            rows: state.docs.filter(item => item.kind === "party_opening" && item.source?.legacyBalanceImport && item.party?.id === party.id).map(item => {
+              const signed = -item.entries.filter(entry => entry.account === "1200" && entry.party === party.id)
+                .reduce((sum, entry) => sum + entry.debit - entry.credit, 0);
+              return [item.id, kabDisplayDate(item.date), kabFmt(signed), item.note,
+                admin && kabH("div", {className: "k5-actions"},
+                  button("تعديل", () => open("legacy_balance_edit", {balance: String(signed), date: kabDisplayDate(item.date)}, item)),
+                  button("حذف", () => removeDoc(item)))];
+            })})),
         invoices(party.id), receipts(party.id), returnsPage(party.id));
     }
     const counts = new Map();
@@ -1846,7 +1925,7 @@ function Wi({transport, onLock}) {
   }
 
   function settingsPage() {
-    const trashed = (state.deletedDocs || []).filter(item => ["sale", "receipt", "return_credit", "sale_return", "expense", "journal"].includes(item.doc.kind));
+    const trashed = (state.deletedDocs || []).filter(item => ["sale", "receipt", "return_credit", "sale_return", "expense", "journal", "party_opening"].includes(item.doc.kind));
     const records = [
       ...state.products.filter(item => item.archived && item.kind === "finished").map(item => ["product", item]),
       ...state.parties.filter(item => item.archived && item.kind === "customer").map(item => ["party", item]),
@@ -1916,7 +1995,10 @@ function Wi({transport, onLock}) {
     const earlier = chronological.slice(0, chronological.indexOf(draft));
     const account = kabAccountTotals(kabProject({...state, docs: earlier}), form.party);
     const previousBalance = account.outstanding - account.credit;
-    const prior = form.includePreviousBalance !== false ? previousBalance : 0;
+    const legacyBalance = !doc && form.legacyBalanceTouched && form.includePreviousBalance !== false
+      ? kabTryNumber(() => kabSignedBalance(form.legacyBalance)) : 0;
+    const prior = form.includePreviousBalance !== false
+      ? (!doc && form.legacyBalanceTouched ? -(legacyBalance || 0) : previousBalance) : 0;
     const returnAmount = form.adjustmentMode === "return"
       ? kabReturnItems(doc, state.docs, form.returnLines).reduce((sum, item) => sum + item.value, 0) : 0;
     function textOrder() {
@@ -1939,7 +2021,7 @@ function Wi({transport, onLock}) {
     return kabH(Me.Fragment, null,
       field("الصيدلية", select(form, "party", pharmacyOptions(form.party), "اختر الصيدلية", {
         required: true, onChange: party => setModal(current => ({...current, form: {
-          ...current.form, party, rep: state.parties.find(item => item.id === party)?.rep || current.form.rep
+          ...current.form, party, legacyBalance: "", legacyBalanceTouched: false, rep: state.parties.find(item => item.id === party)?.rep || current.form.rep
         }}))
       })),
       dateField(form),
@@ -2016,7 +2098,14 @@ function Wi({transport, onLock}) {
         : field(form.discountMode === "percent" ? "الخصم %" : "مبلغ الخصم", input(form, "discountValue", moneyProps)),
       form.adjustmentMode === "return" && kabH("div", {className: "k5-wide k5-inline-return"}, returnForm(form, doc, true)),
       check(form, "includePreviousBalance", "إضافة الرصيد السابق"),
-      field("الرصيد السابق", kabH(KabInput, {value: kabFmt(prior), readOnly: true, dir: "ltr"})),
+      field("الرصيد السابق", kabH(KabInput, {
+        value: !doc && form.legacyBalanceTouched ? form.legacyBalance : kabFmt(-previousBalance),
+        readOnly: !!doc, disabled: form.includePreviousBalance === false, dir: "ltr", inputMode: "text",
+        onChange: value => setModal(current => ({...current, form: {...current.form,
+          legacyBalance: value, legacyBalanceTouched: true}}))
+      }), {hint: doc ? "الرصيد السابق محسوب من الحركات المسجّلة."
+        : form.legacyBalanceTouched ? "هذا هو كامل الرصيد قبل الفاتورة الجديدة: السالب دين على الصيدلية والموجب رصيد لصالحها."
+        : "الرصيد قبل هذه الفاتورة: السالب دين والموجب رصيد للصيدلية. يمكنك إدخال الرصيد السابق الصحيح يدوياً."}),
       noteField(form),
       totals && kabH("div", {className: "k5-wide k5-invoice-totals"},
         kabH("span", null, "قيمة الفاتورة ", kabH("bdi", null, kabFmt(totals.gross))),
@@ -2081,6 +2170,10 @@ function Wi({transport, onLock}) {
 
   function modalContents() {
     const {type, form, doc} = modal;
+    if (type === "legacy_balance_edit") return kabH(Me.Fragment, null,
+      kabH("strong", {className: "k5-wide"}, kabPartyLabel(doc.party)), dateField(form),
+      field("الرصيد القديم", input(form, "balance", {required: true, dir: "ltr"}),
+        {hint: "السالب دين على الصيدلية والموجب رصيد لصالحها. سيتم إعادة حساب الحركات التالية."}));
     if (type === "rep_notes") return kabH("div", {className: "k5-wide"},
       kabH("h3", null, state.reps.find(person => person.id === form.personId)?.name),
       personNotes(form.personId).length ? personNotes(form.personId).map(note => kabH("section", {
