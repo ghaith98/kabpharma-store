@@ -135,14 +135,19 @@
 .k5-inline-return{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;background:#fff9f5;border:1px solid #ead6ca;border-radius:9px}
 .k5-inline-return>strong{grid-column:1/-1}
 .k5-inline-return .k5-table input[type=checkbox]{width:16px;height:16px;accent-color:var(--k5-green)}
-.k5-paper-returns{display:grid;gap:1.3mm;padding:2mm;background:white;border:.5px solid #888;border-radius:0;color:#111}
+.k5-paper-returns{display:grid;gap:1.3mm;padding:2mm 0;background:white;border:.5px solid #888;border-radius:0;color:#111}
+.k5-paper-returns>:not(table){margin-inline:2mm}
 .k5-paper-returns h3{margin:0;font-size:12pt;color:#111}
 .k5-paper-return-ref{font-size:10pt;color:#333}
+/* Match the sales table's product share; returns have five columns. */
 .k5-returns-table th{background:#f2f2f2;color:#111}
 .k5-returns-table th:not(:first-child),.k5-returns-table td:not(:first-child){text-align:center;font-variant-numeric:tabular-nums}
-.k5-returns-table th:first-child{width:34%}
-.k5-returns-table th:nth-child(2){width:12%}
-.k5-returns-table th:nth-child(n+3){width:18%}
+.k5-returns-table th:first-child{width:44.031579%}
+.k5-returns-table th:nth-child(2){width:10%}
+.k5-returns-table th:nth-child(3),.k5-returns-table th:nth-child(4){width:14%}
+.k5-returns-table th:nth-child(5){width:17.968421%}
+.k5-returns-table td:first-child{text-align:right;white-space:nowrap}
+.k5-returns-table td:nth-child(2){font-weight:normal;text-align:center}
 .k5-paper-footer{display:grid;gap:2mm;margin-top:2mm;white-space:pre-wrap;color:#111}
 .k5-paper-totals{width:min(100%,72mm);margin-right:auto;margin-left:0}
 .k5-paper-totals>div{display:flex;justify-content:space-between;align-items:center;gap:3mm;border-bottom:.5px solid #aaa;padding:1.4mm .8mm}
