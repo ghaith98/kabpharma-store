@@ -45,6 +45,12 @@
 .k5-hint{margin:7px 0 0}
 .k5-filters{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .k5-filters>*{min-width:135px}
+.k5-table-tools{padding:12px;background:#f7faf8;border:1px solid #e1ebe5;border-radius:10px;margin:10px 0}
+.k5-pagination{justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.k5-pagination label{display:flex;align-items:center;gap:8px}
+.k5-table-tools label{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.k5-table-tools .k5-filters{margin:0}
+.k5-table-tools .k5-hint{margin:8px 0 0}
 .k5-field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .k5-field>span{font-size:13px;font-weight:700}
 .k5-app input:not([type=checkbox]),.k5-app select,.k5-app textarea{font:inherit;padding:7px 9px;border:1px solid #cbdcd5;border-radius:7px;background:white;color:#18332b;min-width:0;max-width:100%}
@@ -460,7 +466,7 @@ Error generating stack: `+l.message+`
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
- */var Me=at(Pt());var Ht=[["1100","\u0627\u0644\u0635\u0646\u062F\u0648\u0642","asset"],["1110","\u0627\u0644\u0628\u0646\u0643","asset"],["1200","\u0630\u0645\u0645 \u0627\u0644\u0635\u064A\u062F\u0644\u064A\u0627\u062A \u0648\u0627\u0644\u0639\u0645\u0644\u0627\u0621","asset"],["1310","\u0645\u062E\u0632\u0648\u0646 \u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u0623\u0648\u0644\u064A\u0629 \u0648\u0627\u0644\u062A\u0639\u0628\u0626\u0629","asset"],["1320","\u0645\u062E\u0632\u0648\u0646 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u0627\u0644\u062C\u0627\u0647\u0632\u0629","asset"],["2100","\u0630\u0645\u0645 \u0627\u0644\u0645\u0648\u0631\u062F\u064A\u0646","liability"],["3100","\u0631\u0623\u0633 \u0627\u0644\u0645\u0627\u0644 \u0648\u0627\u0644\u0623\u0631\u0635\u062F\u0629 \u0627\u0644\u0627\u0641\u062A\u062A\u0627\u062D\u064A\u0629","equity"],["4100","\u0625\u064A\u0631\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A","income"],["5100","\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0628\u0636\u0627\u0639\u0629 \u0627\u0644\u0645\u0628\u0627\u0639\u0629","expense"],["5200","\u0645\u0635\u0627\u0631\u064A\u0641 \u0627\u0644\u062A\u0634\u063A\u064A\u0644","expense"]],Et={sale:"\u0641\u0627\u062A\u0648\u0631\u0629 \u0645\u0628\u064A\u0639\u0627\u062A",purchase:"\u0641\u0627\u062A\u0648\u0631\u0629 \u0645\u0634\u062A\u0631\u064A\u0627\u062A",sale_return:"\u0645\u0631\u062A\u062C\u0639 \u0645\u0628\u064A\u0639\u0627\u062A",purchase_return:"\u0645\u0631\u062A\u062C\u0639 \u0645\u0634\u062A\u0631\u064A\u0627\u062A",receipt:"\u0633\u0646\u062F \u0642\u0628\u0636",payment:"\u0633\u0646\u062F \u062F\u0641\u0639",expense:"\u0633\u0646\u062F \u0645\u0635\u0631\u0648\u0641",production:"\u0623\u0645\u0631 \u062A\u0635\u0646\u064A\u0639",opening:"\u0643\u0645\u064A\u0627\u062A \u0628\u062F\u0627\u064A\u0629 \u0627\u0644\u0639\u0645\u0644",adjustment:"\u062A\u0635\u062D\u064A\u062D \u0643\u0645\u064A\u0629",journal:"\u0642\u064A\u062F \u064A\u0648\u0645\u064A\u0629",party_opening:"\u0631\u0635\u064A\u062F \u0637\u0631\u0641 \u0627\u0641\u062A\u062A\u0627\u062D\u064A"},aL=e=>({settings:{company:"\u0634\u0631\u0643\u0629 \u0643\u0627\u0628 \u0641\u0627\u0631\u0645\u0627",address:"",phone:"",footer:"\u0634\u0643\u0631\u0627\u064B \u0644\u062A\u0639\u0627\u0645\u0644\u0643\u0645 \u0645\u0639\u0646\u0627",closedThrough:"",owner:e},members:[{email:e,role:"admin"}],products:[],parties:[],reps:[],docs:[],audit:[]}),G=e=>{throw new Error(e)},tL=e=>{let a=Number(e);return(!Number.isFinite(a)||Math.abs(a)>1e12)&&G("\u0642\u064A\u0645\u0629 \u0631\u0642\u0645\u064A\u0629 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D\u0629"),a},rd=e=>{let a=tL(e);return a<=0&&G("\u064A\u062C\u0628 \u0623\u0646 \u062A\u0643\u0648\u0646 \u0627\u0644\u0643\u0645\u064A\u0629 \u0623\u0648 \u0627\u0644\u0642\u064A\u0645\u0629 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0635\u0641\u0631"),a},ga=e=>{let a=tL(e||0);return a<0&&G("\u0627\u0644\u0642\u064A\u0645\u0629 \u0644\u0627 \u064A\u0645\u0643\u0646 \u0623\u0646 \u062A\u0643\u0648\u0646 \u0633\u0627\u0644\u0628\u0629"),a},we=e=>{let a=Math.round(e);return(!Number.isSafeInteger(a)||Math.abs(a)>1e14)&&G("\u0627\u0644\u0642\u064A\u0645\u0629 \u062E\u0627\u0631\u062C \u0627\u0644\u0645\u062C\u0627\u0644 \u0627\u0644\u0645\u0633\u0645\u0648\u062D"),a},ye=(e,a=300)=>String(e??"").trim().slice(0,a),Ql=e=>{let a=ye(e);return(!/^\d{4}-\d{2}-\d{2}$/.test(a)||new Date(a+"T00:00:00Z").toISOString().slice(0,10)!==a)&&G("\u0627\u0644\u062A\u0627\u0631\u064A\u062E \u063A\u064A\u0631 \u0635\u0627\u0644\u062D"),a};function cd(e){let a={};for(let t of e.docs)for(let l of t.moves||[]){let u=l.product+"|"+l.batch;a[u]??={product:l.product,batch:l.batch,expiry:l.expiry||"",qty:0,value:0},a[u].qty+=l.qty,a[u].value+=l.value}return Object.values(a).map(t=>({...t,qty:Math.round(t.qty*1e6)/1e6,value:Math.round(t.value)}))}function pd(e,a){return e.docs.some(t=>(t.moves||[]).some(l=>l.product===a&&l.qty>0))}function Be(e,a,t){return e.docs.reduce((l,u)=>l+(u.entries||[]).filter(d=>d.account===a&&(!t||d.party===t)).reduce((d,f)=>d+f.debit-f.credit,0),0)}var Wa=(e,a)=>Be(e,a.kind==="customer"?"1200":"2100",a.id)*(a.kind==="customer"?1:-1);function ji(e){if(e.source)return structuredClone(e.source);let a={id:e.id,kind:e.kind,date:e.date,note:e.note||"",party:e.party?.id||"",rep:e.rep?.id||"",method:e.method||"cash",discount:e.discount||0,total:e.total||0,initialPaid:e.paidAtIssue??0,paymentAccount:e.paymentAccount||"cash",invoice:e.invoice||"",original:e.original||"",overhead:e.overhead||0};return a.lines=e.kind==="journal"?e.entries.map(t=>({account:t.account,debit:t.debit,credit:t.credit})):(e.lines||[]).map(t=>e.kind.includes("return")?{index:t.originalIndex,qty:t.qty,bonus:t.bonus||0}:{product:t.product,qty:t.qty,bonus:t.bonus||0,price:t.price||0,batch:t.batch||"",expiry:t.expiry||"",direction:t.direction||"in"}),e.output&&(a.output=e.output.product,a.qty=e.output.qty,a.batch=e.output.batch,a.expiry=e.output.expiry||""),e.kind==="party_opening"&&(a.reverse=e.entries.some(t=>t.account==="1200"&&t.credit>0||t.account==="2100"&&t.debit>0)),a}function kabLegacyApply(e,a,t,l){let u=structuredClone(e),d=u.members.find(C=>C.email.toLowerCase()===t.toLowerCase());d||G("\u0644\u0627 \u062A\u0648\u062C\u062F \u0635\u0644\u0627\u062D\u064A\u0629 \u0644\u0644\u062F\u062E\u0648\u0644");let f=()=>{d.role!=="admin"&&G("\u0647\u0630\u0627 \u0627\u0644\u0625\u062C\u0631\u0627\u0621 \u0644\u0644\u0625\u062F\u0627\u0631\u0629 \u0641\u0642\u0637")},n=(C,I)=>{u.audit.push({id:crypto.randomUUID(),at:new Date().toISOString(),actor:t,what:C,ref:I})},s=a.type,r=a.payload||{};if(["record_delete","record_restore"].includes(s)){f();let I={product:"products",party:"parties",rep:"reps"}[r.entity];I||G("\u0646\u0648\u0639 \u0627\u0644\u0633\u062C\u0644 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D");let U=u[I].find(O=>O.id===r.id)||G("\u0627\u0644\u0633\u062C\u0644 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F");return U.archived=s==="record_delete",r.entity==="product"&&(U.active=s==="record_restore"),n(s==="record_delete"?"\u0646\u0642\u0644 \u0633\u062C\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u062D\u0630\u0648\u0641\u0627\u062A":"\u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0633\u062C\u0644",U.id),u}if(s==="member_delete"){f();let C=ye(r.email).toLowerCase();return C===u.settings.owner.toLowerCase()&&G("\u0644\u0627 \u064A\u0645\u0643\u0646 \u0625\u0632\u0627\u0644\u0629 \u0645\u0627\u0644\u0643 \u0627\u0644\u0634\u0631\u0643\u0629"),u.members=u.members.filter(I=>I.email.toLowerCase()!==C),n("\u0625\u0632\u0627\u0644\u0629 \u0635\u0644\u0627\u062D\u064A\u0629 \u0645\u0633\u062A\u062E\u062F\u0645",C),u}if(["document_edit","document_delete","document_restore"].includes(s)){let C=u.deletedDocs||[],k=s==="document_restore"?C.find(E=>E.doc.id===r.id)?.doc:u.docs.find(E=>E.id===r.id);k||G("\u0627\u0644\u0645\u0633\u062A\u0646\u062F \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F"),["opening","adjustment","journal","party_opening"].includes(k.kind)&&f(),u.settings.closedThrough&&k.date<=u.settings.closedThrough&&G("\u0627\u0644\u0645\u0633\u062A\u0646\u062F \u0636\u0645\u0646 \u0641\u062A\u0631\u0629 \u0645\u063A\u0644\u0642\u0629\u061B \u0623\u0639\u062F \u0641\u062A\u062D \u0627\u0644\u0641\u062A\u0631\u0629 \u0645\u0646 \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0623\u0648\u0644\u0627\u064B");let U=ye(r.reason,1e3);U||G("\u0633\u0628\u0628 \u0627\u0644\u062A\u0639\u062F\u064A\u0644 \u0623\u0648 \u0627\u0644\u062D\u0630\u0641 \u0645\u0637\u0644\u0648\u0628");let O=s==="document_edit"?{...r.document,id:k.id,kind:k.kind}:null;O&&u.settings.closedThrough&&Ql(O.date)<=u.settings.closedThrough&&G("\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0639\u062F\u064A\u0644 \u0636\u0645\u0646 \u0641\u062A\u0631\u0629 \u0645\u063A\u0644\u0642\u0629");let W=u.docs.filter(E=>s!=="document_delete"||E.id!==k.id).map(E=>s==="document_edit"&&E.id===k.id?{...E,date:O.date}:E);s==="document_restore"&&W.push(k),W.sort(kabOrder);let F={...structuredClone(u),docs:[],audit:[]};for(let E of W){let K=E.id===k.id&&O,Le=K?O:ji(E);try{F=Qi(F,{type:"document",payload:Le},u.settings.owner,{number:E.number,replay:!0})}catch(X){G("\u062A\u0639\u0630\u0631 \u062A\u0637\u0628\u064A\u0642 \u0627\u0644\u062A\u063A\u064A\u064A\u0631 \u0628\u0633\u0628\u0628 \u0627\u0644\u0645\u0633\u062A\u0646\u062F "+E.number+": "+X.message)}let P=F.docs.at(-1);!K&&E.kind==="sale"&&E.lines.some(X=>E.moves?.some(D=>D.product===X.product&&D.qty<0)&&P.lines.some(D=>D.product===X.product&&D.costKnown===!1))&&G("\u0644\u0627 \u064A\u0645\u0643\u0646 \u0625\u0632\u0627\u0644\u0629 \u0645\u062E\u0632\u0648\u0646 \u0645\u0631\u062A\u0628\u0637 \u0628\u0641\u0648\u0627\u062A\u064A\u0631 \u0645\u062D\u0641\u0648\u0638\u0629\u061B \u0639\u062F\u0651\u0644 \u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631 \u0627\u0644\u0645\u0631\u062A\u0628\u0637\u0629 \u0623\u0648\u0644\u0627\u064B \u062D\u062A\u0649 \u0644\u0627 \u062A\u0636\u064A\u0639 \u062A\u0643\u0644\u0641\u062A\u0647\u0627."),P.createdAt=E.createdAt,P.actor=E.actor,K?(P.updatedAt=new Date().toISOString(),P.updatedBy=t):(P.company=structuredClone(E.company),P.party=E.party?structuredClone(E.party):void 0,P.rep=E.rep?structuredClone(E.rep):void 0,P.updatedAt=E.updatedAt,P.updatedBy=E.updatedBy,P.lines=P.lines.map((X,D)=>{let Ve=E.lines?.[D];return Ve&&Ve.product===X.product?{...X,name:Ve.name,code:Ve.code,unit:Ve.unit,publicPrice:Ve.publicPrice}:X}))}return F.deletedDocs=s==="document_delete"?[...C,{doc:k,deletedAt:new Date().toISOString(),actor:t,reason:U}]:C.filter(E=>E.doc.id!==k.id),F.history=[...u.history||[],{id:crypto.randomUUID(),at:new Date().toISOString(),actor:t,operation:s,reason:U,before:structuredClone(k)}],F.audit=[...u.audit,{id:crypto.randomUUID(),at:new Date().toISOString(),actor:t,what:s==="document_delete"?"\u062D\u0630\u0641 \u0645\u0633\u062A\u0646\u062F \u0648\u0625\u0639\u0627\u062F\u0629 \u0627\u062D\u062A\u0633\u0627\u0628 \u0627\u0644\u0623\u0631\u0635\u062F\u0629":s==="document_restore"?"\u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0645\u0633\u062A\u0646\u062F":"\u062A\u0639\u062F\u064A\u0644 \u0645\u0633\u062A\u0646\u062F \u0648\u0625\u0639\u0627\u062F\u0629 \u0627\u062D\u062A\u0633\u0627\u0628 \u0627\u0644\u0623\u0631\u0635\u062F\u0629",ref:k.id,reason:U}],F}if(s==="settings")return f(),u.settings={...u.settings,company:ye(r.company)||u.settings.company,address:ye(r.address),phone:ye(r.phone),footer:ye(r.footer),closedThrough:r.closedThrough?Ql(r.closedThrough):""},n("\u062A\u0639\u062F\u064A\u0644 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0634\u0631\u0643\u0629","settings"),u;if(s==="member"){f();let C=ye(r.email).toLowerCase();return(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(C)||!["admin","accountant"].includes(r.role))&&G("\u0627\u0644\u0628\u0631\u064A\u062F \u0623\u0648 \u0627\u0644\u062F\u0648\u0631 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D"),C===u.settings.owner.toLowerCase()&&r.role!=="admin"&&G("\u0644\u0627 \u064A\u0645\u0643\u0646 \u062A\u063A\u064A\u064A\u0631 \u062F\u0648\u0631 \u0627\u0644\u0645\u0627\u0644\u0643"),u.members=u.members.filter(I=>I.email.toLowerCase()!==C),u.members.push({email:C,role:r.role}),n("\u062A\u062D\u062F\u064A\u062B \u0635\u0644\u0627\u062D\u064A\u0629 \u0645\u0633\u062A\u062E\u062F\u0645",C),u}if(["product","party","rep"].includes(s)){s==="product"&&f();let I=u[s==="product"?"products":s==="party"?"parties":"reps"],k=ye(r.name);k||G("\u0627\u0644\u0627\u0633\u0645 \u0645\u0637\u0644\u0648\u0628");let U=r.id?I.find(E=>E.id===r.id):null;r.id&&!U&&G("\u0627\u0644\u0633\u062C\u0644 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F");let O=U?.id||crypto.randomUUID(),W={id:O,name:k};if(s==="product"){let E=ye(r.code,60);(E&&I.some(K=>K.code===E&&K.id!==O))&&G("رمز المنتج مستخدم بالفعل."),["raw","finished","packaging"].includes(r.kind)||G("\u0646\u0648\u0639 \u0627\u0644\u0645\u0627\u062F\u0629 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D"),U&&U.kind!==r.kind&&u.docs.some(K=>K.moves?.some(Le=>Le.product===O))&&G("\u0644\u0627 \u064A\u0645\u0643\u0646 \u062A\u063A\u064A\u064A\u0631 \u0646\u0648\u0639 \u0645\u0627\u062F\u0629 \u0644\u0647\u0627 \u062D\u0631\u0643\u0629"),W={...W,code:E,kind:r.kind,unit:ye(r.unit)||"\u0642\u0637\u0639\u0629",publicPrice:we(ga(r.publicPrice)),price:we(ga(r.price)),min:ga(r.min),active:r.active!==!1}}s==="party"&&(["customer","supplier"].includes(r.kind)||G("\u0646\u0648\u0639 \u0627\u0644\u0637\u0631\u0641 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D"),U&&U.kind!==r.kind&&G("\u0646\u0648\u0639 \u0627\u0644\u0637\u0631\u0641 \u062B\u0627\u0628\u062A"),W={...W,kind:r.kind,phone:ye(r.phone),area:ye(r.area),address:ye(r.address),rep:ye(r.rep)}),s==="rep"&&(W={...W,phone:ye(r.phone)});let F=I.findIndex(E=>E.id===O);return F<0?I.push(W):I[F]=W,n(U?"\u062A\u0639\u062F\u064A\u0644 "+s:"\u0625\u0636\u0627\u0641\u0629 "+s,O),u}s!=="document"&&G("\u0625\u062C\u0631\u0627\u0621 \u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641");let L=ye(r.kind);Et[L]||G("\u0646\u0648\u0639 \u0645\u0633\u062A\u0646\u062F \u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641"),u.docs.some(C=>C.id===r.id)&&G("\u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0646\u062F \u0645\u062D\u0641\u0648\u0638 \u0645\u0633\u0628\u0642\u0627\u064B\u061B \u062D\u062F\u0651\u062B \u0627\u0644\u0635\u0641\u062D\u0629");let v=Ql(r.date);!l?.replay&&u.settings.closedThrough&&v<=u.settings.closedThrough&&G("\u0627\u0644\u0641\u062A\u0631\u0629 \u0627\u0644\u0645\u062D\u0627\u0633\u0628\u064A\u0629 \u0645\u063A\u0644\u0642\u0629"),!r.salesWorkflow&&L!=="party_opening"&&u.docs.some(C=>C.date>v)&&G("\u0623\u062F\u062E\u0644 \u0627\u0644\u0645\u0633\u062A\u0646\u062F \u0628\u062A\u0627\u0631\u064A\u062E \u0622\u062E\u0631 \u062D\u0631\u0643\u0629 \u0623\u0648 \u0628\u0639\u062F\u0647\u0627 \u0644\u0644\u062D\u0641\u0627\u0638 \u0639\u0644\u0649 \u062A\u0633\u0644\u0633\u0644 \u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u062E\u0632\u0648\u0646");let c={id:ye(r.id)||crypto.randomUUID(),number:l?.number||kabNextDocumentNumber(u,L),kind:L,date:v,note:ye(r.note,1500),createdAt:new Date().toISOString(),actor:t,company:structuredClone(u.settings),lines:[],moves:[],entries:[]},S=C=>u.products.find(I=>I.id===C)||G("\u0627\u0644\u0645\u0627\u062F\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629"),A=(C,I,k,U="")=>{I=we(I),k=we(k),(I<0||k<0)&&G("\u0642\u064A\u062F \u0628\u0642\u064A\u0645\u0629 \u0633\u0627\u0644\u0628\u0629"),(I||k)&&c.entries.push({account:C,debit:I,credit:k,party:U})},R=C=>C.kind==="finished"?"1320":"1310",b=cd(u),h=(C,I,k,U,O)=>{I||G("\u0631\u0642\u0645 \u0627\u0644\u062A\u0634\u063A\u064A\u0644\u0629 \u0623\u0648 \u0627\u0644\u062F\u0641\u0639\u0629 \u0645\u0637\u0644\u0648\u0628"),k&&Ql(k);let W=b.find(F=>F.product===C.id&&F.batch===I);W&&W.expiry!==k&&G("\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629 \u0645\u062E\u062A\u0644\u0641 \u0644\u0646\u0641\u0633 \u0627\u0644\u062A\u0634\u063A\u064A\u0644\u0629"),c.moves.push({product:C.id,batch:I,expiry:k,qty:U,value:O}),W?(W.qty+=U,W.value+=O):b.push({product:C.id,batch:I,expiry:k,qty:U,value:O})},p=(C,I,k,U=!1)=>{let O=b.find(F=>F.product===C.id&&F.batch===I);(!O||O.qty+1e-7<k)&&G("\u0631\u0635\u064A\u062F \u063A\u064A\u0631 \u0643\u0627\u0641\u064D: "+C.name+" / "+I),!U&&O.expiry&&O.expiry<v&&G("\u0627\u0644\u062A\u0634\u063A\u064A\u0644\u0629 \u0645\u0646\u062A\u0647\u064A\u0629 \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629: "+C.name);let W=Math.abs(O.qty-k)<1e-7?O.value:we(O.value*k/O.qty);return c.moves.push({product:C.id,batch:I,expiry:O.expiry,qty:-k,value:-W}),O.qty-=k,O.value-=W,W},y=(C,I,k,U=!1)=>{let O=c.moves.length;if(I)p(C,I,k,U);else{let F=k,E=b.filter(K=>K.product===C.id&&K.qty>0&&(U||!K.expiry||K.expiry>=v)).sort((K,Le)=>(K.expiry||"9999").localeCompare(Le.expiry||"9999"));E.reduce((K,Le)=>K+Le.qty,0)+1e-7<k&&G("\u0627\u0644\u0643\u0645\u064A\u0629 \u0627\u0644\u0645\u062A\u0648\u0641\u0631\u0629 \u063A\u064A\u0631 \u0643\u0627\u0641\u064A\u0629: "+C.name);for(let K of E){if(F<=1e-7)break;let Le=Math.min(F,K.qty);p(C,K.batch,Le,U),F-=Le}}let W=c.moves.slice(O).map(F=>({batch:F.batch,expiry:F.expiry,qty:-F.qty,value:-F.value}));return{cost:W.reduce((F,E)=>F+E.value,0),allocations:W}},m=()=>((!Array.isArray(r.lines)||!r.lines.length||r.lines.length>150)&&G("\u0623\u0636\u0641 \u0645\u0646 1 \u0625\u0644\u0649 150 \u0628\u0646\u062F\u0627\u064B"),r.lines),N=C=>{let I=u.parties.find(U=>U.id===r.party);(!I||I.kind!==(C?"customer":"supplier"))&&G("\u0627\u062E\u062A\u0631 "+(C?"\u0627\u0644\u0635\u064A\u062F\u0644\u064A\u0629 \u0623\u0648 \u0627\u0644\u0639\u0645\u064A\u0644":"\u0627\u0644\u0645\u0648\u0631\u062F")),c.party=structuredClone(I),c.previousBalance=Wa(u,I);let k=u.reps.find(U=>U.id===(r.rep||I.rep));return c.rep=k?structuredClone(k):null,I};if(L==="sale"||L==="purchase"){let C=L==="sale",I=N(C);c.method=["cash","bank","credit"].includes(r.method)?r.method:"credit";let k=0,U=0;for(let F of m()){let E=S(F.product),K=rd(F.qty),Le=ga(F.bonus),P=we(ga(F.price)),X=F.expiry?Ql(F.expiry):"",D=ye(F.batch),Ve=we(K*P);K+Le>1e9&&G("\u0643\u0645\u064A\u0629 \u0643\u0628\u064A\u0631\u0629 \u062C\u062F\u0627\u064B"),k+=Ve;let ke=!r.salesWorkflow&&(pd(u,E.id)||!!D),_a=C?ke?y(E,D,K+Le):{cost:0,allocations:[]}:null,Ga=_a?_a.cost:Ve;U+=Ga,C||(D=D||"AUTO-"+c.number,h(E,D,X,K+Le,Ga));let Fe=_a?.allocations;c.lines.push({product:E.id,name:E.name,code:E.code,unit:E.unit,publicPrice:F.publicPrice==null?E.publicPrice:we(ga(F.publicPrice)),...F.regularPublicPrice==null?{}:{regularPublicPrice:F.regularPublicPrice,regularPrice:F.regularPrice,netPrice:F.netPrice,useNet:!!F.useNet,netPriceTarget:F.netPriceTarget},bonusText:F.bonusText||"",qty:K,bonus:Le,price:P,batch:C?Fe.length===1?Fe[0].batch:"":D,expiry:C?Fe.length===1?Fe[0].expiry:"":X,amount:Ve,cost:Ga,...C?{costKnown:ke,inventoryTracked:ke}:{},...Fe?{allocations:Fe}:{}})}c.discount=we(ga(r.discount)),c.discount>k&&G("\u0627\u0644\u062D\u0633\u0645 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629"),!C&&c.discount&&G("\u062D\u0633\u0645 \u0627\u0644\u0645\u0634\u062A\u0631\u064A\u0627\u062A: \u0623\u062F\u062E\u0644 \u0633\u0639\u0631 \u0627\u0644\u0648\u062D\u062F\u0629 \u0628\u0639\u062F \u0627\u0644\u062D\u0633\u0645"),c.gross=k,c.total=k-c.discount;let O=0;for(let F of c.lines){let E=O;O+=F.amount,F.netAmount=k?we(c.total*O/k)-we(c.total*E/k):0}let W=c.method==="credit"?C?"1200":"2100":c.method==="bank"?"1110":"1100";if(C?(c.paidAtIssue=c.method==="credit"?we(ga(r.initialPaid)):c.total,c.paidAtIssue>c.total&&G("\u0627\u0644\u0645\u062F\u0641\u0648\u0639 \u0627\u0644\u0622\u0646 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0642\u064A\u0645\u0629 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629"),c.remainingAtIssue=c.total-c.paidAtIssue,c.paymentAccount=r.paymentAccount==="bank"?"bank":"cash",c.method==="credit"?(A("1200",c.remainingAtIssue,0,I.id),A(c.paymentAccount==="bank"?"1110":"1100",c.paidAtIssue,0)):A(W,c.total,0)):A(W,0,c.total,c.method==="credit"?I.id:""),C){A("4100",0,c.total),A("5100",U,0);for(let F of c.moves)A(R(S(F.product)),0,-F.value)}else for(let F of c.moves)A(R(S(F.product)),F.value,0)}if(L==="sale_return"||L==="purchase_return"){let C=L==="sale_return",I=u.docs.find(F=>F.id===r.original&&F.kind===(C?"sale":"purchase"));I||G("\u0627\u062E\u062A\u0631 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629 \u0627\u0644\u0623\u0635\u0644\u064A\u0629"),c.original=I.id,c.party=structuredClone(I.party),c.previousBalance=Wa(u,c.party),c.rep=I.rep,c.method=I.method;let k=C&&r.returnAmount!=null?[]:m(),U=0,O=0;new Set(k.map(F=>F.index)).size!==k.length&&G("\u0628\u0646\u062F \u0645\u0631\u062A\u062C\u0639 \u0645\u0643\u0631\u0631");for(let F of k){let E=I.lines[Number(F.index)];E||G("\u0628\u0646\u062F \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F \u0628\u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629");let K=ga(F.qty),Le=ga(F.bonus);K+Le<=0&&G("\u0643\u0645\u064A\u0629 \u0627\u0644\u0645\u0631\u062A\u062C\u0639 \u0645\u0637\u0644\u0648\u0628\u0629");let P=u.docs.filter(pe=>pe.original===I.id).flatMap(pe=>pe.lines).filter(pe=>pe.originalIndex===Number(F.index)),X=P.reduce((pe,oe)=>pe+oe.qty,0),D=P.reduce((pe,oe)=>pe+oe.bonus,0);(X+K>E.qty+1e-7||D+Le>E.bonus+1e-7)&&G("\u0627\u0644\u0645\u0631\u062A\u062C\u0639 \u064A\u062A\u062C\u0627\u0648\u0632 \u0643\u0645\u064A\u0629 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629");let Ve=S(E.product),ke=Number(F.index),_a=I.lines.slice(0,ke).reduce((pe,oe)=>pe+oe.amount,0),Ga=E.netAmount??(I.gross?we(I.total*(_a+E.amount)/I.gross)-we(I.total*_a/I.gross):0),Fe=C&&F.returnTotal!=null?kabMoney(F.returnTotal,"قيمة المرتجع"):C&&F.returnPrice!=null?we(K*kabMoney(F.returnPrice,"سعر المرتجع")):we(Ga*(X+K)/E.qty)-we(Ga*X/E.qty),$e=0;if(C){let pe=r.salesWorkflow?[]:E.allocations||[{batch:E.batch,expiry:E.expiry||"",qty:E.qty+E.bonus,value:E.cost}],oe=0,Pa=X+D,un=Pa+K+Le;for(let ea of pe){let de=Math.min(ea.qty,Math.max(0,Pa-oe)),Jl=Math.min(ea.qty,Math.max(0,un-oe));if(Jl>de){let Wl=we(ea.value*Jl/ea.qty)-we(ea.value*de/ea.qty);h(Ve,ea.batch,ea.expiry||"",Jl-de,Wl),$e+=Wl}oe+=ea.qty}}else $e=p(Ve,E.batch,K+Le,!0);if(U+=Fe,O+=$e,c.lines.push({...E,qty:K,bonus:Le,amount:Fe,cost:$e,returnPrice:F.returnPrice,returnTotal:F.returnTotal,originalIndex:Number(F.index)}),C)A(R(Ve),$e,0),A("5100",0,$e);else{A(R(Ve),0,$e);let pe=$e-Fe;A("5200",Math.max(0,pe),Math.max(0,-pe))}}C&&r.returnAmount!=null&&(U=kabMoney(r.returnAmount,"مبلغ المرتجع"),U<=0&&G("أدخل مبلغ مرتجع أكبر من صفر."));C&&r.salesWorkflow&&U+u.docs.filter(d=>d.kind==="sale_return"&&d.original===I.id).reduce((sum,d)=>sum+d.total,0)>I.total&&G("مجموع المرتجعات يتجاوز قيمة الفاتورة.");c.total=U;let hasAccount=I.method==="credit"||(C&&r.salesWorkflow),W=hasAccount?C?"1200":"2100":I.method==="bank"?"1110":"1100";A(W,C?0:U,C?U:0,hasAccount?c.party.id:""),C&&A("4100",U,0)}if(["receipt","payment","expense","party_opening"].includes(L)){c.total=we(rd(r.total)),c.method=r.method==="bank"?"bank":"cash";let C=c.method==="bank"?"1110":"1100";if(L==="receipt"){let I=N(!0);if(r.invoice){let k=Yi(u,I.id).find(U=>U.id===r.invoice)||G("\u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629 \u0644\u0627 \u062A\u062A\u0628\u0639 \u0644\u0647\u0630\u0627 \u0627\u0644\u062D\u0633\u0627\u0628");!r.salesWorkflow&&c.total>k.remaining&&G("\u0627\u0644\u062F\u0641\u0639\u0629 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0627\u0644\u0645\u062A\u0628\u0642\u064A \u0639\u0644\u0649 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629 \u0627\u0644\u0645\u062E\u062A\u0627\u0631\u0629\u061B \u0627\u062E\u062A\u0631 \u0627\u0644\u062D\u0633\u0627\u0628 \u0627\u0644\u0639\u0627\u0645 \u0644\u062A\u0633\u062C\u064A\u0644 \u0631\u0635\u064A\u062F \u0632\u0627\u0626\u062F"),c.invoice=k.id}A(C,c.total,0),A("1200",0,c.total,I.id)}if(L==="payment"){let I=N(!1);A("2100",c.total,0,I.id),A(C,0,c.total)}if(L==="expense"&&(c.note||G("\u0628\u064A\u0627\u0646 \u0627\u0644\u0645\u0635\u0631\u0648\u0641 \u0645\u0637\u0644\u0648\u0628"),A("5200",c.total,0),A(C,0,c.total)),L==="party_opening"){f();let I=u.parties.find(O=>O.id===r.party)||G("\u0627\u062E\u062A\u0631 \u0627\u0644\u0637\u0631\u0641");c.party=structuredClone(I);let k=r.reverse===!0,U=I.kind==="customer";A(U?"1200":"2100",U!==k?c.total:0,U!==k?0:c.total,I.id),A("3100",U!==k?0:c.total,U!==k?c.total:0)}}if(L==="opening"||L==="adjustment"){f(),L==="adjustment"&&!c.note&&G("\u0633\u0628\u0628 \u0627\u0644\u062A\u0633\u0648\u064A\u0629 \u0645\u0637\u0644\u0648\u0628"),c.total=0;for(let C of m()){let I=S(C.product),k=rd(C.qty),U=ye(C.batch)||"AUTO-"+c.number,O=0;L==="adjustment"&&C.direction==="out"?(O=y(I,ye(C.batch),k,!0).cost,A("5200",O,0),A(R(I),0,O)):(O=we(k*ga(C.price)),h(I,U,C.expiry?Ql(C.expiry):"",k,O),A(R(I),O,0),A(L==="opening"?"3100":"5200",0,O)),c.total+=O,c.lines.push({product:I.id,name:I.name,unit:I.unit,batch:U,qty:k,price:ga(C.price),amount:O,direction:C.direction||"in"})}}if(L==="production"){let C=S(r.output);C.kind!=="finished"&&G("\u0645\u062E\u0631\u062C \u0627\u0644\u062A\u0635\u0646\u064A\u0639 \u064A\u062C\u0628 \u0623\u0646 \u064A\u0643\u0648\u0646 \u0645\u0646\u062A\u062C\u0627\u064B \u062C\u0627\u0647\u0632\u0627\u064B");let I=rd(r.qty),k=0;for(let U of m()){let O=S(U.product);O.kind==="finished"&&G("\u0627\u0644\u0627\u0633\u062A\u0647\u0644\u0627\u0643 \u0645\u0648\u0627\u062F \u0623\u0648\u0644\u064A\u0629 \u0623\u0648 \u062A\u0639\u0628\u0626\u0629 \u0641\u0642\u0637");let W=rd(U.qty),F=y(O,ye(U.batch),W).cost;k+=F,A(R(O),0,F),c.lines.push({product:O.id,name:O.name,unit:O.unit,batch:ye(U.batch),qty:W,amount:F})}c.overhead=we(ga(r.overhead)),c.overhead&&A(r.method==="bank"?"1110":"1100",0,c.overhead),k+=c.overhead,h(C,ye(r.batch)||"AUTO-"+c.number,r.expiry?Ql(r.expiry):"",I,k),A("1320",k,0),c.output={product:C.id,name:C.name,qty:I,batch:ye(r.batch)||"AUTO-"+c.number,expiry:r.expiry||""},c.total=k}if(L==="journal"){f(),c.note||G("\u0628\u064A\u0627\u0646 \u0627\u0644\u0642\u064A\u062F \u0645\u0637\u0644\u0648\u0628");for(let C of m()){(!Ht.some(U=>U[0]===C.account)||["1200","1310","1320","2100"].includes(C.account))&&G("\u062D\u0633\u0627\u0628\u0627\u062A \u0627\u0644\u0630\u0645\u0645 \u0648\u0627\u0644\u0645\u062E\u0632\u0648\u0646 \u062A\u0633\u062A\u062E\u062F\u0645 \u0645\u0633\u062A\u0646\u062F\u0627\u062A\u0647\u0627 \u0627\u0644\u0645\u062E\u0635\u0635\u0629");let I=we(ga(C.debit)),k=we(ga(C.credit));I>0==k>0&&G("\u0627\u062E\u062A\u0631 \u0645\u062F\u064A\u0646\u0627\u064B \u0623\u0648 \u062F\u0627\u0626\u0646\u0627\u064B \u0644\u0643\u0644 \u0633\u0637\u0631"),A(C.account,I,k)}c.total=c.entries.reduce((C,I)=>C+I.debit,0)}let $=c.entries.reduce((C,I)=>C+I.debit,0),H=c.entries.reduce((C,I)=>C+I.credit,0);return $!==H&&G("\u0627\u0644\u0642\u064A\u062F \u063A\u064A\u0631 \u0645\u062A\u0648\u0627\u0632\u0646"),!c.entries.length&&!(c.total===0&&(c.moves.length||r.salesWorkflow&&c.lines.length))&&G("\u0627\u0644\u0645\u0633\u062A\u0646\u062F \u0641\u0627\u0631\u063A"),c.costIncomplete=["sale","sale_return"].includes(L)&&c.lines.some(C=>C.costKnown===!1),c.source=structuredClone({...r,id:c.id}),u.docs.push(c),n(Et[L],c.id),u}var o=at(md()),qe=e=>new Intl.NumberFormat("en-US",{maximumFractionDigits:3}).format(Number(e)||0),ee=e=>(0,o.jsxs)(o.Fragment,{children:[(0,o.jsx)("bdi",{children:qe(e)}),(0,o.jsx)("small",{className:"currency",children:" \u0644.\u0633"})]}),an=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Amman",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date),uS=()=>crypto.randomUUID(),Ki=[["dashboard","\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629",od],["sales","\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631",xl],["purchases","\u0627\u0644\u0645\u0634\u062A\u0631\u064A\u0627\u062A \u0648\u0627\u0644\u0645\u0648\u0631\u062F\u0648\u0646",sd],["products","\u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u0648\u0627\u0644\u0645\u0648\u0627\u062F",jl],["stock","\u0627\u0644\u0645\u062E\u0632\u0648\u0646",Vl],["production","\u0627\u0644\u062A\u0635\u0646\u064A\u0639",Yu],["parties","\u0627\u0644\u0635\u064A\u062F\u0644\u064A\u0627\u062A \u0648\u0627\u0644\u0639\u0645\u0644\u0627\u0621",st],["reps","\u0627\u0644\u0645\u0646\u062F\u0648\u0628\u0648\u0646",Nt],["treasury","\u0627\u0644\u0642\u0628\u0636 \u0648\u0627\u0644\u062F\u0641\u0639\u0627\u062A",Ja],["accounting","\u0627\u0644\u0645\u062D\u0627\u0633\u0628\u0629 \u0648\u0627\u0644\u0642\u064A\u0648\u062F",Pl],["reports","\u0627\u0644\u062A\u0642\u0627\u0631\u064A\u0631",Ot],["audit","\u0633\u062C\u0644 \u0627\u0644\u0639\u0645\u0644\u064A\u0627\u062A",rt],["trash","\u0627\u0644\u0645\u062D\u0630\u0648\u0641\u0627\u062A",La],["settings","\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A",Ju]],hd={raw:"\u0645\u0627\u062F\u0629 \u0623\u0648\u0644\u064A\u0629",finished:"\u0645\u0646\u062A\u062C \u062C\u0627\u0647\u0632",packaging:"\u0645\u0648\u0627\u062F \u062A\u0639\u0628\u0626\u0629"},Ji=()=>({product:"",qty:1,bonus:0,price:0,batch:"",expiry:"",direction:"in"});function Y({label:e,children:a,hint:t}){return(0,o.jsxs)("label",{className:"field",children:[(0,o.jsx)("span",{children:e}),a,t&&(0,o.jsx)("small",{children:t})]})}function Ft({icon:e=ju,title:a="\u0644\u0627 \u062A\u0648\u062C\u062F \u0628\u064A\u0627\u0646\u0627\u062A \u0628\u0639\u062F",text:t="\u0623\u0636\u0641 \u0623\u0648\u0644 \u0633\u062C\u0644 \u0644\u064A\u0638\u0647\u0631 \u0647\u0646\u0627",action:l}){return(0,o.jsxs)("div",{className:"empty",children:[(0,o.jsx)("span",{children:(0,o.jsx)(e,{size:28})}),(0,o.jsx)("h3",{children:a}),(0,o.jsx)("p",{children:t}),l]})}function ct({children:e,tone:a="teal"}){return(0,o.jsx)("span",{className:"pill "+a,children:e})}function ta({heads:e,children:a}){return(0,o.jsx)("div",{className:"table-wrap",children:(0,o.jsxs)("table",{children:[(0,o.jsx)("thead",{children:(0,o.jsx)("tr",{children:e.map((t,l)=>(0,o.jsx)("th",{children:t},l))})}),(0,o.jsx)("tbody",{children:a})]})})}function dL(e,a,t="application/json"){let l=URL.createObjectURL(new Blob([a],{type:t})),u=document.createElement("a");u.href=l,u.download=e,u.click(),setTimeout(()=>URL.revokeObjectURL(l),1e3)}var $u=e=>e.toLowerCase().replace(/[أإآ]/g,"\u0627").replace(/ة/g,"\u0647").replace(/ى/g,"\u064A").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+ */var Me=at(Pt());var Ht=[["1100","\u0627\u0644\u0635\u0646\u062F\u0648\u0642","asset"],["1110","\u0627\u0644\u0628\u0646\u0643","asset"],["1200","\u0630\u0645\u0645 \u0627\u0644\u0635\u064A\u062F\u0644\u064A\u0627\u062A \u0648\u0627\u0644\u0639\u0645\u0644\u0627\u0621","asset"],["1310","\u0645\u062E\u0632\u0648\u0646 \u0627\u0644\u0645\u0648\u0627\u062F \u0627\u0644\u0623\u0648\u0644\u064A\u0629 \u0648\u0627\u0644\u062A\u0639\u0628\u0626\u0629","asset"],["1320","\u0645\u062E\u0632\u0648\u0646 \u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u0627\u0644\u062C\u0627\u0647\u0632\u0629","asset"],["2100","\u0630\u0645\u0645 \u0627\u0644\u0645\u0648\u0631\u062F\u064A\u0646","liability"],["3100","\u0631\u0623\u0633 \u0627\u0644\u0645\u0627\u0644 \u0648\u0627\u0644\u0623\u0631\u0635\u062F\u0629 \u0627\u0644\u0627\u0641\u062A\u062A\u0627\u062D\u064A\u0629","equity"],["4100","\u0625\u064A\u0631\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u0628\u064A\u0639\u0627\u062A","income"],["5100","\u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0628\u0636\u0627\u0639\u0629 \u0627\u0644\u0645\u0628\u0627\u0639\u0629","expense"],["5200","\u0645\u0635\u0627\u0631\u064A\u0641 \u0627\u0644\u062A\u0634\u063A\u064A\u0644","expense"]],Et={sale:"\u0641\u0627\u062A\u0648\u0631\u0629 \u0645\u0628\u064A\u0639\u0627\u062A",purchase:"\u0641\u0627\u062A\u0648\u0631\u0629 \u0645\u0634\u062A\u0631\u064A\u0627\u062A",sale_return:"\u0645\u0631\u062A\u062C\u0639 \u0645\u0628\u064A\u0639\u0627\u062A",purchase_return:"\u0645\u0631\u062A\u062C\u0639 \u0645\u0634\u062A\u0631\u064A\u0627\u062A",receipt:"\u0633\u0646\u062F \u0642\u0628\u0636",payment:"\u0633\u0646\u062F \u062F\u0641\u0639",expense:"\u0633\u0646\u062F \u0645\u0635\u0631\u0648\u0641",production:"\u0623\u0645\u0631 \u062A\u0635\u0646\u064A\u0639",opening:"\u0643\u0645\u064A\u0627\u062A \u0628\u062F\u0627\u064A\u0629 \u0627\u0644\u0639\u0645\u0644",adjustment:"\u062A\u0635\u062D\u064A\u062D \u0643\u0645\u064A\u0629",journal:"\u0642\u064A\u062F \u064A\u0648\u0645\u064A\u0629",party_opening:"\u0631\u0635\u064A\u062F \u0637\u0631\u0641 \u0627\u0641\u062A\u062A\u0627\u062D\u064A"},aL=e=>({settings:{company:"\u0634\u0631\u0643\u0629 \u0643\u0627\u0628 \u0641\u0627\u0631\u0645\u0627",address:"",phone:"",footer:"\u0634\u0643\u0631\u0627\u064B \u0644\u062A\u0639\u0627\u0645\u0644\u0643\u0645 \u0645\u0639\u0646\u0627",closedThrough:"",owner:e},members:[{email:e,role:"admin"}],products:[],parties:[],reps:[],docs:[],audit:[]}),G=e=>{throw new Error(e)},tL=e=>{let a=Number(e);return(!Number.isFinite(a)||Math.abs(a)>1e12)&&G("\u0642\u064A\u0645\u0629 \u0631\u0642\u0645\u064A\u0629 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D\u0629"),a},rd=e=>{let a=tL(e);return a<=0&&G("\u064A\u062C\u0628 \u0623\u0646 \u062A\u0643\u0648\u0646 \u0627\u0644\u0643\u0645\u064A\u0629 \u0623\u0648 \u0627\u0644\u0642\u064A\u0645\u0629 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0635\u0641\u0631"),a},ga=e=>{let a=tL(e||0);return a<0&&G("\u0627\u0644\u0642\u064A\u0645\u0629 \u0644\u0627 \u064A\u0645\u0643\u0646 \u0623\u0646 \u062A\u0643\u0648\u0646 \u0633\u0627\u0644\u0628\u0629"),a},we=e=>{let a=Math.round(e);return(!Number.isSafeInteger(a)||Math.abs(a)>1e14)&&G("\u0627\u0644\u0642\u064A\u0645\u0629 \u062E\u0627\u0631\u062C \u0627\u0644\u0645\u062C\u0627\u0644 \u0627\u0644\u0645\u0633\u0645\u0648\u062D"),a},ye=(e,a=300)=>String(e??"").trim().slice(0,a),Ql=e=>{let a=ye(e);return(!/^\d{4}-\d{2}-\d{2}$/.test(a)||new Date(a+"T00:00:00Z").toISOString().slice(0,10)!==a)&&G("\u0627\u0644\u062A\u0627\u0631\u064A\u062E \u063A\u064A\u0631 \u0635\u0627\u0644\u062D"),a};function cd(e){let a={};for(let t of e.docs)for(let l of t.moves||[]){let u=l.product+"|"+l.batch;a[u]??={product:l.product,batch:l.batch,expiry:l.expiry||"",qty:0,value:0},a[u].qty+=l.qty,a[u].value+=l.value}return Object.values(a).map(t=>({...t,qty:Math.round(t.qty*1e6)/1e6,value:Math.round(t.value)}))}function pd(e,a){return e.docs.some(t=>(t.moves||[]).some(l=>l.product===a&&l.qty>0))}function Be(e,a,t){return e.docs.reduce((l,u)=>l+(u.entries||[]).filter(d=>d.account===a&&(!t||d.party===t)).reduce((d,f)=>d+f.debit-f.credit,0),0)}var Wa=(e,a)=>Be(e,a.kind==="customer"?"1200":"2100",a.id)*(a.kind==="customer"?1:-1);function ji(e){if(e.source)return structuredClone(e.source);let a={id:e.id,kind:e.kind,date:e.date,note:e.note||"",party:e.party?.id||"",rep:e.rep?.id||"",method:e.method||"cash",discount:e.discount||0,total:e.total||0,initialPaid:e.paidAtIssue??0,paymentAccount:e.paymentAccount||"cash",invoice:e.invoice||"",original:e.original||"",overhead:e.overhead||0};return a.lines=e.kind==="journal"?e.entries.map(t=>({account:t.account,debit:t.debit,credit:t.credit})):(e.lines||[]).map(t=>e.kind.includes("return")?{index:t.originalIndex,qty:t.qty,bonus:t.bonus||0}:{product:t.product,qty:t.qty,bonus:t.bonus||0,price:t.price||0,batch:t.batch||"",expiry:t.expiry||"",direction:t.direction||"in"}),e.output&&(a.output=e.output.product,a.qty=e.output.qty,a.batch=e.output.batch,a.expiry=e.output.expiry||""),e.kind==="party_opening"&&(a.reverse=e.entries.some(t=>t.account==="1200"&&t.credit>0||t.account==="2100"&&t.debit>0)),a}function kabLegacyApply(e,a,t,l){let u=structuredClone(e),d=u.members.find(C=>C.email.toLowerCase()===t.toLowerCase());d||G("\u0644\u0627 \u062A\u0648\u062C\u062F \u0635\u0644\u0627\u062D\u064A\u0629 \u0644\u0644\u062F\u062E\u0648\u0644");let f=()=>{d.role!=="admin"&&G("\u0647\u0630\u0627 \u0627\u0644\u0625\u062C\u0631\u0627\u0621 \u0644\u0644\u0625\u062F\u0627\u0631\u0629 \u0641\u0642\u0637")},n=(C,I)=>{u.audit.push({id:crypto.randomUUID(),at:new Date().toISOString(),actor:t,what:C,ref:I})},s=a.type,r=a.payload||{};if(["record_delete","record_restore"].includes(s)){f();let I={product:"products",party:"parties",rep:"reps"}[r.entity];I||G("\u0646\u0648\u0639 \u0627\u0644\u0633\u062C\u0644 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D");let U=u[I].find(O=>O.id===r.id)||G("\u0627\u0644\u0633\u062C\u0644 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F");return U.archived=s==="record_delete",r.entity==="product"&&(U.active=s==="record_restore"),n(s==="record_delete"?"\u0646\u0642\u0644 \u0633\u062C\u0644 \u0625\u0644\u0649 \u0627\u0644\u0645\u062D\u0630\u0648\u0641\u0627\u062A":"\u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0633\u062C\u0644",U.id),u}if(s==="member_delete"){f();let C=ye(r.email).toLowerCase();return C===u.settings.owner.toLowerCase()&&G("\u0644\u0627 \u064A\u0645\u0643\u0646 \u0625\u0632\u0627\u0644\u0629 \u0645\u0627\u0644\u0643 \u0627\u0644\u0634\u0631\u0643\u0629"),u.members=u.members.filter(I=>I.email.toLowerCase()!==C),n("\u0625\u0632\u0627\u0644\u0629 \u0635\u0644\u0627\u062D\u064A\u0629 \u0645\u0633\u062A\u062E\u062F\u0645",C),u}if(["document_edit","document_delete","document_restore"].includes(s)){let C=u.deletedDocs||[],k=s==="document_restore"?C.find(E=>E.doc.id===r.id)?.doc:u.docs.find(E=>E.id===r.id);k||G("\u0627\u0644\u0645\u0633\u062A\u0646\u062F \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F"),["opening","adjustment","journal","party_opening"].includes(k.kind)&&f(),u.settings.closedThrough&&k.date<=u.settings.closedThrough&&G("\u0627\u0644\u0645\u0633\u062A\u0646\u062F \u0636\u0645\u0646 \u0641\u062A\u0631\u0629 \u0645\u063A\u0644\u0642\u0629\u061B \u0623\u0639\u062F \u0641\u062A\u062D \u0627\u0644\u0641\u062A\u0631\u0629 \u0645\u0646 \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0623\u0648\u0644\u0627\u064B");let U=ye(r.reason,1e3);U||G("\u0633\u0628\u0628 \u0627\u0644\u062A\u0639\u062F\u064A\u0644 \u0623\u0648 \u0627\u0644\u062D\u0630\u0641 \u0645\u0637\u0644\u0648\u0628");let O=s==="document_edit"?{...r.document,id:k.id,kind:k.kind}:null;O&&u.settings.closedThrough&&Ql(O.date)<=u.settings.closedThrough&&G("\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u062A\u0639\u062F\u064A\u0644 \u0636\u0645\u0646 \u0641\u062A\u0631\u0629 \u0645\u063A\u0644\u0642\u0629");let W=u.docs.filter(E=>s!=="document_delete"||E.id!==k.id).map(E=>s==="document_edit"&&E.id===k.id?{...E,date:O.date}:E);s==="document_restore"&&W.push(k),W.sort(kabOrder);let F={...structuredClone(u),docs:[],audit:[]};for(let E of W){let K=E.id===k.id&&O,Le={...(K?O:ji(E)),createdOrder:Number.isSafeInteger(E.createdOrder)?E.createdOrder:0};try{F=Qi(F,{type:"document",payload:Le},u.settings.owner,{number:E.number,replay:!0})}catch(X){G("\u062A\u0639\u0630\u0631 \u062A\u0637\u0628\u064A\u0642 \u0627\u0644\u062A\u063A\u064A\u064A\u0631 \u0628\u0633\u0628\u0628 \u0627\u0644\u0645\u0633\u062A\u0646\u062F "+E.number+": "+X.message)}let P=F.docs.at(-1);!K&&E.kind==="sale"&&E.lines.some(X=>E.moves?.some(D=>D.product===X.product&&D.qty<0)&&P.lines.some(D=>D.product===X.product&&D.costKnown===!1))&&G("\u0644\u0627 \u064A\u0645\u0643\u0646 \u0625\u0632\u0627\u0644\u0629 \u0645\u062E\u0632\u0648\u0646 \u0645\u0631\u062A\u0628\u0637 \u0628\u0641\u0648\u0627\u062A\u064A\u0631 \u0645\u062D\u0641\u0648\u0638\u0629\u061B \u0639\u062F\u0651\u0644 \u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631 \u0627\u0644\u0645\u0631\u062A\u0628\u0637\u0629 \u0623\u0648\u0644\u0627\u064B \u062D\u062A\u0649 \u0644\u0627 \u062A\u0636\u064A\u0639 \u062A\u0643\u0644\u0641\u062A\u0647\u0627."),P.createdAt=E.createdAt,P.actor=E.actor,K?(P.updatedAt=new Date().toISOString(),P.updatedBy=t):(P.company=structuredClone(E.company),P.party=E.party?structuredClone(E.party):void 0,P.rep=E.rep?structuredClone(E.rep):void 0,P.updatedAt=E.updatedAt,P.updatedBy=E.updatedBy,P.lines=P.lines.map((X,D)=>{let Ve=E.lines?.[D];return Ve&&Ve.product===X.product?{...X,name:Ve.name,code:Ve.code,unit:Ve.unit,publicPrice:Ve.publicPrice}:X}))}return F.deletedDocs=s==="document_delete"?[...C,{doc:k,deletedAt:new Date().toISOString(),actor:t,reason:U}]:C.filter(E=>E.doc.id!==k.id),F.history=[...u.history||[],{id:crypto.randomUUID(),at:new Date().toISOString(),actor:t,operation:s,reason:U,before:structuredClone(k)}],F.audit=[...u.audit,{id:crypto.randomUUID(),at:new Date().toISOString(),actor:t,what:s==="document_delete"?"\u062D\u0630\u0641 \u0645\u0633\u062A\u0646\u062F \u0648\u0625\u0639\u0627\u062F\u0629 \u0627\u062D\u062A\u0633\u0627\u0628 \u0627\u0644\u0623\u0631\u0635\u062F\u0629":s==="document_restore"?"\u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0645\u0633\u062A\u0646\u062F":"\u062A\u0639\u062F\u064A\u0644 \u0645\u0633\u062A\u0646\u062F \u0648\u0625\u0639\u0627\u062F\u0629 \u0627\u062D\u062A\u0633\u0627\u0628 \u0627\u0644\u0623\u0631\u0635\u062F\u0629",ref:k.id,reason:U}],F}if(s==="settings")return f(),u.settings={...u.settings,company:ye(r.company)||u.settings.company,address:ye(r.address),phone:ye(r.phone),footer:ye(r.footer),closedThrough:r.closedThrough?Ql(r.closedThrough):""},n("\u062A\u0639\u062F\u064A\u0644 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0634\u0631\u0643\u0629","settings"),u;if(s==="member"){f();let C=ye(r.email).toLowerCase();return(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(C)||!["admin","accountant"].includes(r.role))&&G("\u0627\u0644\u0628\u0631\u064A\u062F \u0623\u0648 \u0627\u0644\u062F\u0648\u0631 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D"),C===u.settings.owner.toLowerCase()&&r.role!=="admin"&&G("\u0644\u0627 \u064A\u0645\u0643\u0646 \u062A\u063A\u064A\u064A\u0631 \u062F\u0648\u0631 \u0627\u0644\u0645\u0627\u0644\u0643"),u.members=u.members.filter(I=>I.email.toLowerCase()!==C),u.members.push({email:C,role:r.role}),n("\u062A\u062D\u062F\u064A\u062B \u0635\u0644\u0627\u062D\u064A\u0629 \u0645\u0633\u062A\u062E\u062F\u0645",C),u}if(["product","party","rep"].includes(s)){s==="product"&&f();let I=u[s==="product"?"products":s==="party"?"parties":"reps"],k=ye(r.name);k||G("\u0627\u0644\u0627\u0633\u0645 \u0645\u0637\u0644\u0648\u0628");let U=r.id?I.find(E=>E.id===r.id):null;r.id&&!U&&G("\u0627\u0644\u0633\u062C\u0644 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F");let O=U?.id||crypto.randomUUID(),W={id:O,name:k};if(s==="product"){let E=ye(r.code,60);(E&&I.some(K=>K.code===E&&K.id!==O))&&G("رمز المنتج مستخدم بالفعل."),["raw","finished","packaging"].includes(r.kind)||G("\u0646\u0648\u0639 \u0627\u0644\u0645\u0627\u062F\u0629 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D"),U&&U.kind!==r.kind&&u.docs.some(K=>K.moves?.some(Le=>Le.product===O))&&G("\u0644\u0627 \u064A\u0645\u0643\u0646 \u062A\u063A\u064A\u064A\u0631 \u0646\u0648\u0639 \u0645\u0627\u062F\u0629 \u0644\u0647\u0627 \u062D\u0631\u0643\u0629"),W={...W,code:E,kind:r.kind,unit:ye(r.unit)||"\u0642\u0637\u0639\u0629",publicPrice:we(ga(r.publicPrice)),price:we(ga(r.price)),min:ga(r.min),active:r.active!==!1}}s==="party"&&(["customer","supplier"].includes(r.kind)||G("\u0646\u0648\u0639 \u0627\u0644\u0637\u0631\u0641 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D"),U&&U.kind!==r.kind&&G("\u0646\u0648\u0639 \u0627\u0644\u0637\u0631\u0641 \u062B\u0627\u0628\u062A"),W={...W,kind:r.kind,phone:ye(r.phone),area:ye(r.area),address:ye(r.address),rep:ye(r.rep)}),s==="rep"&&(W={...W,phone:ye(r.phone)});let F=I.findIndex(E=>E.id===O);return F<0?I.push(W):I[F]=W,n(U?"\u062A\u0639\u062F\u064A\u0644 "+s:"\u0625\u0636\u0627\u0641\u0629 "+s,O),u}s!=="document"&&G("\u0625\u062C\u0631\u0627\u0621 \u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641");let L=ye(r.kind);Et[L]||G("\u0646\u0648\u0639 \u0645\u0633\u062A\u0646\u062F \u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641"),u.docs.some(C=>C.id===r.id)&&G("\u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u0646\u062F \u0645\u062D\u0641\u0648\u0638 \u0645\u0633\u0628\u0642\u0627\u064B\u061B \u062D\u062F\u0651\u062B \u0627\u0644\u0635\u0641\u062D\u0629");let v=Ql(r.date);!l?.replay&&u.settings.closedThrough&&v<=u.settings.closedThrough&&G("\u0627\u0644\u0641\u062A\u0631\u0629 \u0627\u0644\u0645\u062D\u0627\u0633\u0628\u064A\u0629 \u0645\u063A\u0644\u0642\u0629"),!r.salesWorkflow&&L!=="party_opening"&&u.docs.some(C=>C.date>v)&&G("\u0623\u062F\u062E\u0644 \u0627\u0644\u0645\u0633\u062A\u0646\u062F \u0628\u062A\u0627\u0631\u064A\u062E \u0622\u062E\u0631 \u062D\u0631\u0643\u0629 \u0623\u0648 \u0628\u0639\u062F\u0647\u0627 \u0644\u0644\u062D\u0641\u0627\u0638 \u0639\u0644\u0649 \u062A\u0633\u0644\u0633\u0644 \u062A\u0643\u0644\u0641\u0629 \u0627\u0644\u0645\u062E\u0632\u0648\u0646");let c={id:ye(r.id)||crypto.randomUUID(),number:l?.number||kabNextDocumentNumber(u,L),kind:L,date:v,note:ye(r.note,1500),createdAt:new Date().toISOString(),actor:t,company:structuredClone(u.settings),lines:[],moves:[],entries:[]},S=C=>u.products.find(I=>I.id===C)||G("\u0627\u0644\u0645\u0627\u062F\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629"),A=(C,I,k,U="")=>{I=we(I),k=we(k),(I<0||k<0)&&G("\u0642\u064A\u062F \u0628\u0642\u064A\u0645\u0629 \u0633\u0627\u0644\u0628\u0629"),(I||k)&&c.entries.push({account:C,debit:I,credit:k,party:U})},R=C=>C.kind==="finished"?"1320":"1310",b=cd(u),h=(C,I,k,U,O)=>{I||G("\u0631\u0642\u0645 \u0627\u0644\u062A\u0634\u063A\u064A\u0644\u0629 \u0623\u0648 \u0627\u0644\u062F\u0641\u0639\u0629 \u0645\u0637\u0644\u0648\u0628"),k&&Ql(k);let W=b.find(F=>F.product===C.id&&F.batch===I);W&&W.expiry!==k&&G("\u062A\u0627\u0631\u064A\u062E \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629 \u0645\u062E\u062A\u0644\u0641 \u0644\u0646\u0641\u0633 \u0627\u0644\u062A\u0634\u063A\u064A\u0644\u0629"),c.moves.push({product:C.id,batch:I,expiry:k,qty:U,value:O}),W?(W.qty+=U,W.value+=O):b.push({product:C.id,batch:I,expiry:k,qty:U,value:O})},p=(C,I,k,U=!1)=>{let O=b.find(F=>F.product===C.id&&F.batch===I);(!O||O.qty+1e-7<k)&&G("\u0631\u0635\u064A\u062F \u063A\u064A\u0631 \u0643\u0627\u0641\u064D: "+C.name+" / "+I),!U&&O.expiry&&O.expiry<v&&G("\u0627\u0644\u062A\u0634\u063A\u064A\u0644\u0629 \u0645\u0646\u062A\u0647\u064A\u0629 \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0629: "+C.name);let W=Math.abs(O.qty-k)<1e-7?O.value:we(O.value*k/O.qty);return c.moves.push({product:C.id,batch:I,expiry:O.expiry,qty:-k,value:-W}),O.qty-=k,O.value-=W,W},y=(C,I,k,U=!1)=>{let O=c.moves.length;if(I)p(C,I,k,U);else{let F=k,E=b.filter(K=>K.product===C.id&&K.qty>0&&(U||!K.expiry||K.expiry>=v)).sort((K,Le)=>(K.expiry||"9999").localeCompare(Le.expiry||"9999"));E.reduce((K,Le)=>K+Le.qty,0)+1e-7<k&&G("\u0627\u0644\u0643\u0645\u064A\u0629 \u0627\u0644\u0645\u062A\u0648\u0641\u0631\u0629 \u063A\u064A\u0631 \u0643\u0627\u0641\u064A\u0629: "+C.name);for(let K of E){if(F<=1e-7)break;let Le=Math.min(F,K.qty);p(C,K.batch,Le,U),F-=Le}}let W=c.moves.slice(O).map(F=>({batch:F.batch,expiry:F.expiry,qty:-F.qty,value:-F.value}));return{cost:W.reduce((F,E)=>F+E.value,0),allocations:W}},m=()=>((!Array.isArray(r.lines)||!r.lines.length||r.lines.length>150)&&G("\u0623\u0636\u0641 \u0645\u0646 1 \u0625\u0644\u0649 150 \u0628\u0646\u062F\u0627\u064B"),r.lines),N=C=>{let I=u.parties.find(U=>U.id===r.party);(!I||I.kind!==(C?"customer":"supplier"))&&G("\u0627\u062E\u062A\u0631 "+(C?"\u0627\u0644\u0635\u064A\u062F\u0644\u064A\u0629 \u0623\u0648 \u0627\u0644\u0639\u0645\u064A\u0644":"\u0627\u0644\u0645\u0648\u0631\u062F")),c.party=structuredClone(I),c.previousBalance=Wa(u,I);let k=u.reps.find(U=>U.id===(r.rep||I.rep));return c.rep=k?structuredClone(k):null,I};if(L==="sale"||L==="purchase"){let C=L==="sale",I=N(C);c.method=["cash","bank","credit"].includes(r.method)?r.method:"credit";let k=0,U=0;for(let F of m()){let E=S(F.product),K=rd(F.qty),Le=ga(F.bonus),P=we(ga(F.price)),X=F.expiry?Ql(F.expiry):"",D=ye(F.batch),Ve=we(K*P);K+Le>1e9&&G("\u0643\u0645\u064A\u0629 \u0643\u0628\u064A\u0631\u0629 \u062C\u062F\u0627\u064B"),k+=Ve;let ke=!r.salesWorkflow&&(pd(u,E.id)||!!D),_a=C?ke?y(E,D,K+Le):{cost:0,allocations:[]}:null,Ga=_a?_a.cost:Ve;U+=Ga,C||(D=D||"AUTO-"+c.number,h(E,D,X,K+Le,Ga));let Fe=_a?.allocations;c.lines.push({product:E.id,name:E.name,code:E.code,unit:E.unit,publicPrice:F.publicPrice==null?E.publicPrice:we(ga(F.publicPrice)),...F.regularPublicPrice==null?{}:{regularPublicPrice:F.regularPublicPrice,regularPrice:F.regularPrice,netPrice:F.netPrice,useNet:!!F.useNet,netPriceTarget:F.netPriceTarget},bonusText:F.bonusText||"",qty:K,bonus:Le,price:P,batch:C?Fe.length===1?Fe[0].batch:"":D,expiry:C?Fe.length===1?Fe[0].expiry:"":X,amount:Ve,cost:Ga,...C?{costKnown:ke,inventoryTracked:ke}:{},...Fe?{allocations:Fe}:{}})}c.discount=we(ga(r.discount)),c.discount>k&&G("\u0627\u0644\u062D\u0633\u0645 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629"),!C&&c.discount&&G("\u062D\u0633\u0645 \u0627\u0644\u0645\u0634\u062A\u0631\u064A\u0627\u062A: \u0623\u062F\u062E\u0644 \u0633\u0639\u0631 \u0627\u0644\u0648\u062D\u062F\u0629 \u0628\u0639\u062F \u0627\u0644\u062D\u0633\u0645"),c.gross=k,c.total=k-c.discount;let O=0;for(let F of c.lines){let E=O;O+=F.amount,F.netAmount=k?we(c.total*O/k)-we(c.total*E/k):0}let W=c.method==="credit"?C?"1200":"2100":c.method==="bank"?"1110":"1100";if(C?(c.paidAtIssue=c.method==="credit"?we(ga(r.initialPaid)):c.total,c.paidAtIssue>c.total&&G("\u0627\u0644\u0645\u062F\u0641\u0648\u0639 \u0627\u0644\u0622\u0646 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0642\u064A\u0645\u0629 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629"),c.remainingAtIssue=c.total-c.paidAtIssue,c.paymentAccount=r.paymentAccount==="bank"?"bank":"cash",c.method==="credit"?(A("1200",c.remainingAtIssue,0,I.id),A(c.paymentAccount==="bank"?"1110":"1100",c.paidAtIssue,0)):A(W,c.total,0)):A(W,0,c.total,c.method==="credit"?I.id:""),C){A("4100",0,c.total),A("5100",U,0);for(let F of c.moves)A(R(S(F.product)),0,-F.value)}else for(let F of c.moves)A(R(S(F.product)),F.value,0)}if(L==="sale_return"||L==="purchase_return"){let C=L==="sale_return",I=u.docs.find(F=>F.id===r.original&&F.kind===(C?"sale":"purchase"));I||G("\u0627\u062E\u062A\u0631 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629 \u0627\u0644\u0623\u0635\u0644\u064A\u0629"),c.original=I.id,c.party=structuredClone(I.party),c.previousBalance=Wa(u,c.party),c.rep=I.rep,c.method=I.method;let k=C&&r.returnAmount!=null?[]:m(),U=0,O=0;new Set(k.map(F=>F.index)).size!==k.length&&G("\u0628\u0646\u062F \u0645\u0631\u062A\u062C\u0639 \u0645\u0643\u0631\u0631");for(let F of k){let E=I.lines[Number(F.index)];E||G("\u0628\u0646\u062F \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F \u0628\u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629");let K=ga(F.qty),Le=ga(F.bonus);K+Le<=0&&G("\u0643\u0645\u064A\u0629 \u0627\u0644\u0645\u0631\u062A\u062C\u0639 \u0645\u0637\u0644\u0648\u0628\u0629");let P=u.docs.filter(pe=>pe.original===I.id).flatMap(pe=>pe.lines).filter(pe=>pe.originalIndex===Number(F.index)),X=P.reduce((pe,oe)=>pe+oe.qty,0),D=P.reduce((pe,oe)=>pe+oe.bonus,0);(X+K>E.qty+1e-7||D+Le>E.bonus+1e-7)&&G("\u0627\u0644\u0645\u0631\u062A\u062C\u0639 \u064A\u062A\u062C\u0627\u0648\u0632 \u0643\u0645\u064A\u0629 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629");let Ve=S(E.product),ke=Number(F.index),_a=I.lines.slice(0,ke).reduce((pe,oe)=>pe+oe.amount,0),Ga=E.netAmount??(I.gross?we(I.total*(_a+E.amount)/I.gross)-we(I.total*_a/I.gross):0),Fe=C&&F.returnTotal!=null?kabMoney(F.returnTotal,"قيمة المرتجع"):C&&F.returnPrice!=null?we(K*kabMoney(F.returnPrice,"سعر المرتجع")):we(Ga*(X+K)/E.qty)-we(Ga*X/E.qty),$e=0;if(C){let pe=r.salesWorkflow?[]:E.allocations||[{batch:E.batch,expiry:E.expiry||"",qty:E.qty+E.bonus,value:E.cost}],oe=0,Pa=X+D,un=Pa+K+Le;for(let ea of pe){let de=Math.min(ea.qty,Math.max(0,Pa-oe)),Jl=Math.min(ea.qty,Math.max(0,un-oe));if(Jl>de){let Wl=we(ea.value*Jl/ea.qty)-we(ea.value*de/ea.qty);h(Ve,ea.batch,ea.expiry||"",Jl-de,Wl),$e+=Wl}oe+=ea.qty}}else $e=p(Ve,E.batch,K+Le,!0);if(U+=Fe,O+=$e,c.lines.push({...E,qty:K,bonus:Le,amount:Fe,cost:$e,returnPrice:F.returnPrice,returnTotal:F.returnTotal,originalIndex:Number(F.index)}),C)A(R(Ve),$e,0),A("5100",0,$e);else{A(R(Ve),0,$e);let pe=$e-Fe;A("5200",Math.max(0,pe),Math.max(0,-pe))}}C&&r.returnAmount!=null&&(U=kabMoney(r.returnAmount,"مبلغ المرتجع"),U<=0&&G("أدخل مبلغ مرتجع أكبر من صفر."));C&&r.salesWorkflow&&U+u.docs.filter(d=>d.kind==="sale_return"&&d.original===I.id).reduce((sum,d)=>sum+d.total,0)>I.total&&G("مجموع المرتجعات يتجاوز قيمة الفاتورة.");c.total=U;let hasAccount=I.method==="credit"||(C&&r.salesWorkflow),W=hasAccount?C?"1200":"2100":I.method==="bank"?"1110":"1100";A(W,C?0:U,C?U:0,hasAccount?c.party.id:""),C&&A("4100",U,0)}if(["receipt","payment","expense","party_opening"].includes(L)){c.total=we(rd(r.total)),c.method=r.method==="bank"?"bank":"cash";let C=c.method==="bank"?"1110":"1100";if(L==="receipt"){let I=N(!0);if(r.invoice){let k=Yi(u,I.id).find(U=>U.id===r.invoice)||G("\u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629 \u0644\u0627 \u062A\u062A\u0628\u0639 \u0644\u0647\u0630\u0627 \u0627\u0644\u062D\u0633\u0627\u0628");!r.salesWorkflow&&c.total>k.remaining&&G("\u0627\u0644\u062F\u0641\u0639\u0629 \u0623\u0643\u0628\u0631 \u0645\u0646 \u0627\u0644\u0645\u062A\u0628\u0642\u064A \u0639\u0644\u0649 \u0627\u0644\u0641\u0627\u062A\u0648\u0631\u0629 \u0627\u0644\u0645\u062E\u062A\u0627\u0631\u0629\u061B \u0627\u062E\u062A\u0631 \u0627\u0644\u062D\u0633\u0627\u0628 \u0627\u0644\u0639\u0627\u0645 \u0644\u062A\u0633\u062C\u064A\u0644 \u0631\u0635\u064A\u062F \u0632\u0627\u0626\u062F"),c.invoice=k.id}A(C,c.total,0),A("1200",0,c.total,I.id)}if(L==="payment"){let I=N(!1);A("2100",c.total,0,I.id),A(C,0,c.total)}if(L==="expense"&&(c.note||G("\u0628\u064A\u0627\u0646 \u0627\u0644\u0645\u0635\u0631\u0648\u0641 \u0645\u0637\u0644\u0648\u0628"),A("5200",c.total,0),A(C,0,c.total)),L==="party_opening"){f();let I=u.parties.find(O=>O.id===r.party)||G("\u0627\u062E\u062A\u0631 \u0627\u0644\u0637\u0631\u0641");c.party=structuredClone(I);let k=r.reverse===!0,U=I.kind==="customer";A(U?"1200":"2100",U!==k?c.total:0,U!==k?0:c.total,I.id),A("3100",U!==k?0:c.total,U!==k?c.total:0)}}if(L==="opening"||L==="adjustment"){f(),L==="adjustment"&&!c.note&&G("\u0633\u0628\u0628 \u0627\u0644\u062A\u0633\u0648\u064A\u0629 \u0645\u0637\u0644\u0648\u0628"),c.total=0;for(let C of m()){let I=S(C.product),k=rd(C.qty),U=ye(C.batch)||"AUTO-"+c.number,O=0;L==="adjustment"&&C.direction==="out"?(O=y(I,ye(C.batch),k,!0).cost,A("5200",O,0),A(R(I),0,O)):(O=we(k*ga(C.price)),h(I,U,C.expiry?Ql(C.expiry):"",k,O),A(R(I),O,0),A(L==="opening"?"3100":"5200",0,O)),c.total+=O,c.lines.push({product:I.id,name:I.name,unit:I.unit,batch:U,qty:k,price:ga(C.price),amount:O,direction:C.direction||"in"})}}if(L==="production"){let C=S(r.output);C.kind!=="finished"&&G("\u0645\u062E\u0631\u062C \u0627\u0644\u062A\u0635\u0646\u064A\u0639 \u064A\u062C\u0628 \u0623\u0646 \u064A\u0643\u0648\u0646 \u0645\u0646\u062A\u062C\u0627\u064B \u062C\u0627\u0647\u0632\u0627\u064B");let I=rd(r.qty),k=0;for(let U of m()){let O=S(U.product);O.kind==="finished"&&G("\u0627\u0644\u0627\u0633\u062A\u0647\u0644\u0627\u0643 \u0645\u0648\u0627\u062F \u0623\u0648\u0644\u064A\u0629 \u0623\u0648 \u062A\u0639\u0628\u0626\u0629 \u0641\u0642\u0637");let W=rd(U.qty),F=y(O,ye(U.batch),W).cost;k+=F,A(R(O),0,F),c.lines.push({product:O.id,name:O.name,unit:O.unit,batch:ye(U.batch),qty:W,amount:F})}c.overhead=we(ga(r.overhead)),c.overhead&&A(r.method==="bank"?"1110":"1100",0,c.overhead),k+=c.overhead,h(C,ye(r.batch)||"AUTO-"+c.number,r.expiry?Ql(r.expiry):"",I,k),A("1320",k,0),c.output={product:C.id,name:C.name,qty:I,batch:ye(r.batch)||"AUTO-"+c.number,expiry:r.expiry||""},c.total=k}if(L==="journal"){f(),c.note||G("\u0628\u064A\u0627\u0646 \u0627\u0644\u0642\u064A\u062F \u0645\u0637\u0644\u0648\u0628");for(let C of m()){(!Ht.some(U=>U[0]===C.account)||["1200","1310","1320","2100"].includes(C.account))&&G("\u062D\u0633\u0627\u0628\u0627\u062A \u0627\u0644\u0630\u0645\u0645 \u0648\u0627\u0644\u0645\u062E\u0632\u0648\u0646 \u062A\u0633\u062A\u062E\u062F\u0645 \u0645\u0633\u062A\u0646\u062F\u0627\u062A\u0647\u0627 \u0627\u0644\u0645\u062E\u0635\u0635\u0629");let I=we(ga(C.debit)),k=we(ga(C.credit));I>0==k>0&&G("\u0627\u062E\u062A\u0631 \u0645\u062F\u064A\u0646\u0627\u064B \u0623\u0648 \u062F\u0627\u0626\u0646\u0627\u064B \u0644\u0643\u0644 \u0633\u0637\u0631"),A(C.account,I,k)}c.total=c.entries.reduce((C,I)=>C+I.debit,0)}let $=c.entries.reduce((C,I)=>C+I.debit,0),H=c.entries.reduce((C,I)=>C+I.credit,0);return $!==H&&G("\u0627\u0644\u0642\u064A\u062F \u063A\u064A\u0631 \u0645\u062A\u0648\u0627\u0632\u0646"),!c.entries.length&&!(c.total===0&&(c.moves.length||r.salesWorkflow&&c.lines.length))&&G("\u0627\u0644\u0645\u0633\u062A\u0646\u062F \u0641\u0627\u0631\u063A"),c.costIncomplete=["sale","sale_return"].includes(L)&&c.lines.some(C=>C.costKnown===!1),c.source=structuredClone({...r,id:c.id}),u.docs.push(c),n(Et[L],c.id),u}var o=at(md()),qe=e=>new Intl.NumberFormat("en-US",{maximumFractionDigits:3}).format(Number(e)||0),ee=e=>(0,o.jsxs)(o.Fragment,{children:[(0,o.jsx)("bdi",{children:qe(e)}),(0,o.jsx)("small",{className:"currency",children:" \u0644.\u0633"})]}),an=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Amman",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date),uS=()=>crypto.randomUUID(),Ki=[["dashboard","\u0627\u0644\u0631\u0626\u064A\u0633\u064A\u0629",od],["sales","\u0627\u0644\u0641\u0648\u0627\u062A\u064A\u0631",xl],["purchases","\u0627\u0644\u0645\u0634\u062A\u0631\u064A\u0627\u062A \u0648\u0627\u0644\u0645\u0648\u0631\u062F\u0648\u0646",sd],["products","\u0627\u0644\u0645\u0646\u062A\u062C\u0627\u062A \u0648\u0627\u0644\u0645\u0648\u0627\u062F",jl],["stock","\u0627\u0644\u0645\u062E\u0632\u0648\u0646",Vl],["production","\u0627\u0644\u062A\u0635\u0646\u064A\u0639",Yu],["parties","\u0627\u0644\u0635\u064A\u062F\u0644\u064A\u0627\u062A \u0648\u0627\u0644\u0639\u0645\u0644\u0627\u0621",st],["reps","\u0627\u0644\u0645\u0646\u062F\u0648\u0628\u0648\u0646",Nt],["treasury","\u0627\u0644\u0642\u0628\u0636 \u0648\u0627\u0644\u062F\u0641\u0639\u0627\u062A",Ja],["accounting","\u0627\u0644\u0645\u062D\u0627\u0633\u0628\u0629 \u0648\u0627\u0644\u0642\u064A\u0648\u062F",Pl],["reports","\u0627\u0644\u062A\u0642\u0627\u0631\u064A\u0631",Ot],["audit","\u0633\u062C\u0644 \u0627\u0644\u0639\u0645\u0644\u064A\u0627\u062A",rt],["trash","\u0627\u0644\u0645\u062D\u0630\u0648\u0641\u0627\u062A",La],["settings","\u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A",Ju]],hd={raw:"\u0645\u0627\u062F\u0629 \u0623\u0648\u0644\u064A\u0629",finished:"\u0645\u0646\u062A\u062C \u062C\u0627\u0647\u0632",packaging:"\u0645\u0648\u0627\u062F \u062A\u0639\u0628\u0626\u0629"},Ji=()=>({product:"",qty:1,bonus:0,price:0,batch:"",expiry:"",direction:"in"});function Y({label:e,children:a,hint:t}){return(0,o.jsxs)("label",{className:"field",children:[(0,o.jsx)("span",{children:e}),a,t&&(0,o.jsx)("small",{children:t})]})}function Ft({icon:e=ju,title:a="\u0644\u0627 \u062A\u0648\u062C\u062F \u0628\u064A\u0627\u0646\u0627\u062A \u0628\u0639\u062F",text:t="\u0623\u0636\u0641 \u0623\u0648\u0644 \u0633\u062C\u0644 \u0644\u064A\u0638\u0647\u0631 \u0647\u0646\u0627",action:l}){return(0,o.jsxs)("div",{className:"empty",children:[(0,o.jsx)("span",{children:(0,o.jsx)(e,{size:28})}),(0,o.jsx)("h3",{children:a}),(0,o.jsx)("p",{children:t}),l]})}function ct({children:e,tone:a="teal"}){return(0,o.jsx)("span",{className:"pill "+a,children:e})}function ta({heads:e,children:a}){return(0,o.jsx)("div",{className:"table-wrap",children:(0,o.jsxs)("table",{children:[(0,o.jsx)("thead",{children:(0,o.jsx)("tr",{children:e.map((t,l)=>(0,o.jsx)("th",{children:t},l))})}),(0,o.jsx)("tbody",{children:a})]})})}function dL(e,a,t="application/json"){let l=URL.createObjectURL(new Blob([a],{type:t})),u=document.createElement("a");u.href=l,u.download=e,u.click(),setTimeout(()=>URL.revokeObjectURL(l),1e3)}var $u=e=>e.toLowerCase().replace(/[أإآ]/g,"\u0627").replace(/ة/g,"\u0647").replace(/ى/g,"\u064A").replace(/[^\p{L}\p{N}]+/gu," ").trim();
 // Portable invoice workflow. The existing encrypted store and journal remain the authority for writes.
 const kabStatusLabels = {
   pending: "قيد التسليم",
@@ -530,7 +536,7 @@ function kabMoney(value, label = "المبلغ") {
   return amount;
 }
 
-// Positive input is customer credit; negative input is customer debt.
+// Parse a signed amount; the calling action defines its debt/credit convention.
 function kabSignedBalance(value) {
   const text = kabDigits(value).trim();
   const sign = text.startsWith("-") ? -1 : 1;
@@ -584,6 +590,29 @@ function kabPartyLabel(party) {
   return party.name + (party.area ? " (" + party.area + ")" : "");
 }
 
+// Creation order is immutable metadata. Recover its original recorded value
+// from the first available pre-edit snapshot; never infer amounts or products.
+function kabStableCreationOrder(state) {
+  const recorded = new Map();
+  for (const item of state.history || []) {
+    const before = item.before;
+    if (before?.id && (Number.isSafeInteger(before.createdOrder) || before.createdOrder == null) && !recorded.has(before.id)) {
+      // Missing order in old snapshots meant zero in the original comparator.
+      recorded.set(before.id, {order: before.createdOrder ?? 0, kind: before.kind, createdAt: before.createdAt});
+    }
+  }
+  let changed = false;
+  const docs = state.docs.map(doc => {
+    const original = recorded.get(doc.id);
+    if (!original || original.kind !== doc.kind || original.createdAt !== doc.createdAt
+      || original.order === doc.createdOrder) return doc;
+    changed = true;
+    return {...doc, createdOrder: original.order,
+      ...(doc.source ? {source: {...doc.source, createdOrder: original.order}} : {})};
+  });
+  return changed ? {...state, docs} : state;
+}
+
 function kabOrder(left, right) {
   return left.date.localeCompare(right.date)
     || String(left.createdAt || "").localeCompare(String(right.createdAt || ""))
@@ -605,6 +634,7 @@ function kabNextDocumentNumber(state, kind) {
 
 // FIFO balances with dated credit lots. Dates on credit follow the original collection.
 function kabProject(state) {
+  state = kabStableCreationOrder(state);
   const bills = new Map();
   const parties = new Map();
   const cashByMonth = new Map();
@@ -656,6 +686,10 @@ function kabProject(state) {
       const bill = {
         id: doc.id, doc, party: id, total: doc.total, net: doc.total, returned: 0,
         remaining: doc.total, allocations: [], creditAtIssue: 0, returns: [],
+        // These credits are already included in the historical prior balance.
+        // Keep their detail even if cash or later edits change allocations.
+        previousReturnCredits: doc.source?.includePreviousBalance === false ? [] : customer.wallet
+          .filter(lot => lot.returnDocument).map(lot => ({returnDocument: lot.returnDocument, amount: lot.amount})),
         previousBalance: customer.opening + customer.bills.reduce((sum, item) => sum + item.remaining, 0)
           - customer.wallet.reduce((sum, lot) => sum + lot.amount, 0)
       };
@@ -873,8 +907,55 @@ function kabCustomerDocument(state, payload, actor, replay) {
   }]};
 }
 
+// A return is a saved financial document. Replaying another edit must keep its
+// product identity and saved value, even if invoice rows or prices have changed.
+function kabStableReturnReplay(state, action) {
+  if (!["document_edit", "document_delete", "document_restore"].includes(action.type)) return state;
+  const payload = action.payload || {};
+  const edited = action.type === "document_edit" ? state.docs.find(doc => doc.id === payload.id) : null;
+  const editedSale = edited?.kind === "sale" ? edited : null;
+  const newLines = editedSale ? payload.document?.lines : null;
+  return {...state, docs: state.docs.map(doc => {
+    if (doc.kind !== "sale_return" || !doc.original || !doc.lines.length
+      || (action.type === "document_edit" && doc.id === payload.id)) return doc;
+    const original = state.docs.find(item => item.id === doc.original);
+    if (!original) return doc; // Existing replay validation reports a missing invoice.
+    const lines = doc.lines.map(line => {
+      const oldIndex = Number(line.originalIndex);
+      const originalLine = original.lines[oldIndex];
+      if (!originalLine || originalLine.product !== line.product) {
+        throw Error("المرتجع " + doc.number + " لا يطابق صنفه في الفاتورة. راجع تفاصيله قبل تعديل الحساب.");
+      }
+      let index = oldIndex;
+      if (editedSale?.id === doc.original && Array.isArray(newLines)) {
+        const matches = newLines.map((item, position) => ({item, position}))
+          .filter(({item}) => item.product === line.product && item.sourceIndex === oldIndex);
+        if (matches.length === 1) index = matches[0].position;
+        else if (matches.length > 1) throw Error("يوجد تكرار في مرجع صنف له مرتجع.");
+        else {
+          // A surviving row tagged with another original index must never take
+          // over a deleted return row, even when both rows use the same product.
+          if (newLines.some(item => Number.isSafeInteger(item.sourceIndex))) {
+            throw Error("لا يمكن حذف أو استبدال صنف له مرتجع محفوظ. عدّل المرتجع أولاً.");
+          }
+          const candidates = newLines.map((item, position) => ({item, position}))
+            .filter(({item}) => item.product === line.product);
+          const unchangedOrder = newLines.length === original.lines.length
+            && newLines.every((item, position) => item.product === original.lines[position].product);
+          if (candidates.length === 1) index = candidates[0].position;
+          else if (candidates.length > 1 && unchangedOrder && newLines.every(item => item.sourceIndex == null)) index = oldIndex;
+          else throw Error("لا يمكن حذف أو استبدال صنف له مرتجع محفوظ. عدّل المرتجع أولاً.");
+        }
+      }
+      return {index, qty: line.qty, bonus: line.bonus || 0, returnTotal: line.amount,
+        ...(line.returnPrice != null ? {returnPrice: line.returnPrice} : {})};
+    });
+    return {...doc, source: {...ji(doc), lines}};
+  })};
+}
+
 function Qi(state, action, actor, replay) {
-  state = kabRemoveOldExchanges(state);
+  state = kabStableReturnReplay(kabStableCreationOrder(kabRemoveOldExchanges(state)), action);
   const payload = action.payload || {};
   if (!state.members.some(person => person.email.toLowerCase() === actor.toLowerCase())) throw Error("لا توجد صلاحية.");
   if (action.type === "sale_with_prior_debt_balance") {
@@ -1167,12 +1248,88 @@ function kabDisplayedStatus(bill) {
 function KabBadge({status}) {
   return kabH("span", {className: "k5-badge k5-" + status}, kabStatusLabels[status] || "—");
 }
-function KabTable({headers, rows, productEntry, empty = "لا توجد بيانات لعرضها."}) {
-  if (!rows.length) return kabH("div", {className: "k5-empty"}, empty);
-  return kabH("div", {className: productEntry ? "k5-overflow k5-product-entry" : "k5-overflow"},
-    kabH("table", {className: "k5-table"},
-      kabH("thead", null, kabH("tr", null, headers.map((heading, index) => kabH("th", {key: index}, heading)))),
-      kabH("tbody", null, rows.map(([key, ...cells]) => kabH("tr", {key}, cells.map((cell, index) => kabH("td", {key: index}, cell)))))));
+// Presentation-only filtering: never changes documents, projections, or ledger entries.
+function kabTableText(cell) {
+  if (cell == null || typeof cell === "boolean") return "";
+  if (typeof cell === "string" || typeof cell === "number") return String(cell);
+  if (Array.isArray(cell)) return cell.map(kabTableText).join(" ");
+  if (cell.props?.status) return kabStatusLabels[cell.props.status] || cell.props.status;
+  return kabTableText(cell.props?.children ?? cell.props?.value);
+}
+function kabTableNumber(value) {
+  const text = String(value).replace(/[٠-٩]/g, c => String(c.charCodeAt(0) - 1632))
+    .replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 1776)).replace(/[,٬]/g, "").trim();
+  return /^-?\d+(?:\.\d+)?%?$/.test(text) ? Number(text.replace("%", "")) : null;
+}
+function kabTableDate(value) {
+  const match = String(value).trim().match(/^(\d{2})\/(\d{2})\/(\d{4})(?:,?\s.*)?$/);
+  return match ? match[3] + "-" + match[2] + "-" + match[1] : "";
+}
+function kabFilterTableRows(headers, rows, filters) {
+  const needle = kabFold(filters.query || "");
+  const dateIndex = headers.findIndex(header => String(header).includes("تاريخ"));
+  const selected = rows.map(row => ({row, cells: row.slice(1).map(kabTableText)})).filter(({row, cells}) => {
+    if (needle && !kabFold(cells.filter((_, i) => headers[i]).join(" ") + " " + (filters.searchText?.[row[0]] || "")).includes(needle)) return false;
+    if (Object.entries(filters.choices || {}).some(([index, value]) => value && cells[Number(index)] !== value)) return false;
+    if (dateIndex >= 0 && (filters.from || filters.to)) {
+      const date = kabTableDate(cells[dateIndex]);
+      if (!date || (filters.from && date < filters.from) || (filters.to && date > filters.to)) return false;
+    }
+    return true;
+  });
+  if (!filters.sort) return selected.map(item => item.row);
+  const [column, direction] = filters.sort.split(":");
+  const index = Number(column), sign = direction === "desc" ? -1 : 1;
+  const collator = kabFilterTableRows.collator ||= new Intl.Collator("ar", {numeric: true});
+  for (const item of selected) {
+    item.text = item.cells[index] || "";
+    item.number = kabTableNumber(item.text);
+    item.date = kabTableDate(item.text);
+  }
+  return selected.sort((a, b) => sign * (a.number != null && b.number != null ? a.number - b.number
+    : a.date && b.date ? a.date.localeCompare(b.date) : collator.compare(a.text, b.text))).map(item => item.row);
+}
+function KabTable({headers, rows, productEntry, filterable = false, leadingFilters, searchText, choiceHeaders = ["الصيدلية", "الدور", "طريقة الدفع", "قبض الدفعة", "المحافظة", "الحالة", "المستخدم", "الإجراء"], empty = "لا توجد بيانات لعرضها."}) {
+  const [filters, setFilters] = Me.useState({query: "", from: "", to: "", sort: "", choices: {}});
+  const [page, setPage] = Me.useState(0);
+  const [pageSize, setPageSize] = Me.useState("50");
+  const change = (key, value) => {setPage(0); setFilters(current => ({...current, [key]: value}));};
+  const shown = Me.useMemo(() => filterable ? kabFilterTableRows(headers, rows, {...filters, searchText}) : rows, [headers, rows, filters, filterable, searchText]);
+  const size = Number(pageSize) || Math.max(1, shown.length);
+  const currentPage = Math.min(page, Math.max(0, Math.ceil(shown.length / size) - 1));
+  const pageRows = filterable ? shown.slice(currentPage * size, (currentPage + 1) * size) : shown;
+  const dateIndex = headers.findIndex(header => String(header).includes("تاريخ"));
+  const controls = filterable && kabH("div", {className: "k5-table-tools"},
+    kabH("div", {className: "k5-filters"}, leadingFilters,
+      kabH("label", null, "بحث في الجدول", kabH(KabInput, {type: "search", value: filters.query,
+        onChange: value => change("query", value), placeholder: "اسم، رقم، هاتف أو بيان"})),
+      ...headers.flatMap((header, index) => {
+        if (!choiceHeaders.includes(header)) return [];
+        const choices = [...new Set(rows.map(row => kabTableText(row[index + 1])).filter(Boolean))].sort((a,b) => a.localeCompare(b,"ar"));
+        return [kabH("label", {key: index}, header, kabH(KabSelect, {value: filters.choices[index] || "",
+          options: [["", "الكل"], ...choices.map(value => [value, value])],
+          onChange: value => change("choices", {...filters.choices, [index]: value})}))];
+      }),
+      dateIndex >= 0 && kabH("label", null, "من تاريخ", kabH(KabInput, {type: "date", value: filters.from, onChange: value => change("from", value)})),
+      dateIndex >= 0 && kabH("label", null, "إلى تاريخ", kabH(KabInput, {type: "date", value: filters.to, onChange: value => change("to", value)})),
+      kabH("label", null, "الترتيب", kabH(KabSelect, {value: filters.sort, onChange: value => change("sort", value),
+        options: [["", "الافتراضي"], ...headers.flatMap((header,index) => header && !["", "الملاحظات"].includes(header)
+          ? [[index + ":asc", header + " · تصاعدي"], [index + ":desc", header + " · تنازلي"]] : [])]})),
+      kabH(KabButton, {onClick: () => {setPage(0); setFilters({query: "", from: "", to: "", sort: "", choices: {}});}}, "مسح فلاتر الجدول")),
+    kabH("p", {className: "k5-hint", role: "status"}, "النتائج المطابقة: " + kabFmt(shown.length) + " من " + kabFmt(rows.length) + " · الفلاتر تخص هذا الجدول فقط ولا تغيّر الأرصدة.",
+      filters.from && filters.to && filters.from > filters.to ? " تاريخ البداية بعد تاريخ النهاية؛ عدّل الفترة." : ""));
+  const pagination = filterable && shown.length > 0 && kabH("div", {className: "k5-actions k5-pagination"},
+    kabH("label", null, "صفوف الصفحة ", kabH(KabSelect, {value: pageSize, options: [["50", "50"], ["100", "100"], ["250", "250"], ["0", "الكل"]],
+      onChange: value => {setPageSize(value); setPage(0);}})),
+    kabH(KabButton, {disabled: currentPage === 0, onClick: () => setPage(currentPage - 1)}, "السابق"),
+    kabH("span", {role: "status"}, "الصفحة " + kabFmt(currentPage + 1) + " من " + kabFmt(Math.ceil(shown.length / size))),
+    kabH(KabButton, {disabled: (currentPage + 1) * size >= shown.length, onClick: () => setPage(currentPage + 1)}, "التالي"));
+  return kabH(Me.Fragment, null, controls,
+    !shown.length ? kabH("div", {className: "k5-empty"}, rows.length ? "لا توجد نتائج مطابقة للفلاتر." : empty)
+    : kabH("div", {className: productEntry ? "k5-overflow k5-product-entry" : "k5-overflow"},
+      kabH("table", {className: "k5-table"},
+        kabH("thead", null, kabH("tr", null, headers.map((heading, index) => kabH("th", {key: index}, heading)))),
+        kabH("tbody", null, pageRows.map(([key, ...cells]) => kabH("tr", {key}, cells.map((cell, index) => kabH("td", {key: index}, cell))))))), pagination);
 }
 function KabMetric({label, amount, caption}) {
   return kabH("div", {className: "k5-metric"},
@@ -1344,6 +1501,19 @@ function kabExistingSale(doc, products) {
   };
 }
 
+function kabDraftPriorBalance(state, doc, value, party) {
+  const date = kabTryNumber(() => kabReadDate(value)) || "9999-12-31";
+    const orderedState = kabStableCreationOrder(state);
+    const orderedDoc = doc && orderedState.docs.find(item => item.id === doc.id);
+    const draft = {id: doc?.id || "draft", date, createdAt: doc?.createdAt || new Date().toISOString(),
+      createdOrder: doc ? orderedDoc?.createdOrder || 0 : Number.MAX_SAFE_INTEGER};
+    const chronological = (doc ? orderedState.docs.map(item => item.id === doc.id ? draft : item)
+      : [...orderedState.docs, draft]).sort(kabOrder);
+    const earlier = chronological.slice(0, chronological.indexOf(draft));
+    const account = kabAccountTotals(kabProject({...state, docs: earlier}), party);
+  return account.outstanding - account.credit;
+}
+
 function Wi({transport, onLock}) {
   const [workspace, setWorkspace] = Me.useState(null);
   const [loading, setLoading] = Me.useState(true);
@@ -1356,17 +1526,17 @@ function Wi({transport, onLock}) {
   const [accountId, setAccountId] = Me.useState("");
   const [statusFilter, setStatusFilter] = Me.useState([]);
   const [repFilter, setRepFilter] = Me.useState([]);
-  const [invoiceQuery, setInvoiceQuery] = Me.useState("");
-  const [invoiceSort, setInvoiceSort] = Me.useState("default");
   const [month, setMonth] = Me.useState(an().slice(0, 7));
   const [commissionMonth, setCommissionMonth] = Me.useState(an().slice(0, 7));
   const [rateDrafts, setRateDrafts] = Me.useState({});
   const [governorateFilter, setGovernorateFilter] = Me.useState([]);
   const [areaFilter, setAreaFilter] = Me.useState([]);
-  const [pharmacyQuery, setPharmacyQuery] = Me.useState("");
   const lock = Me.useRef(false);
   const state = workspace?.state;
   const projected = Me.useMemo(() => state ? kabProject(state) : null, [state]);
+  const priorBalance = Me.useMemo(() => state && modal?.type === "sale"
+    ? kabDraftPriorBalance(state, modal.doc, modal.form.date, modal.form.party) : 0,
+    [state, modal?.type, modal?.doc, modal?.form.date, modal?.form.party]);
 
   async function reload() {
     setError("");
@@ -1673,15 +1843,13 @@ function Wi({transport, onLock}) {
   }
 
   function invoiceRows(account) {
-    const needle = kabFold(invoiceQuery);
     return [...bills].reverse().filter(bill => {
       const doc = bill.doc;
       if (account && bill.party !== account) return false;
       if (statusFilter.length && !statusFilter.includes(kabDisplayedStatus(bill))) return false;
       if (repFilter.length && !repFilter.includes(doc.rep?.id)) return false;
-      return !needle || kabFold([doc.number, kabPartyLabel(doc.party), doc.rep?.name, doc.distributor?.name, doc.collector?.name].join(" ")).includes(needle);
-    }).sort((a, b) => invoiceSort === "high" ? b.remaining - a.remaining
-      : invoiceSort === "low" ? a.remaining - b.remaining : 0).map(bill => {
+      return true;
+    }).map(bill => {
       const doc = bill.doc;
       return [doc.id,
         button(doc.number, () => { setError(""); setViewId(doc.id); }), kabDisplayDate(doc.date), kabPartyLabel(doc.party),
@@ -1696,16 +1864,16 @@ function Wi({transport, onLock}) {
   }
 
   function invoices(account = "") {
+    const extra = kabH(Me.Fragment, null,
+      field("حالة الفاتورة", kabH(KabSelect, {multiple: true, value: statusFilter, onChange: setStatusFilter,
+        options: Object.entries(kabStatusLabels), placeholder: "كل الحالات"})),
+      field("المندوب", kabH(KabSelect, {multiple: true, value: repFilter, onChange: setRepFilter,
+        options: peopleOptions(state.reps, repFilter), placeholder: "كل المندوبين"})),
+      (statusFilter.length > 0 || repFilter.length > 0) && button("مسح الحالة والمندوب", () => {setStatusFilter([]);setRepFilter([]);}));
     return kabH(KabSection, {title: "جميع الفواتير", actions: invoiceCreation(account)},
-      kabH("div", {className: "k5-filters"},
-        field("حالة الفاتورة", kabH(KabSelect, {multiple: true, value: statusFilter, onChange: setStatusFilter,
-          options: Object.entries(kabStatusLabels), placeholder: "كل الحالات"})),
-        field("المندوب", kabH(KabSelect, {multiple: true, value: repFilter, onChange: setRepFilter,
-          options: peopleOptions(state.reps, repFilter), placeholder: "كل المندوبين"})),
-        field("ترتيب حسب المتبقي", kabH(KabSelect, {value: invoiceSort, onChange: setInvoiceSort,
-          options: [["default", "الافتراضي"], ["high", "من الأعلى للأقل"], ["low", "من الأقل للأعلى"]]})),
-        field("البحث", kabH(KabInput, {value: invoiceQuery, onChange: setInvoiceQuery}))),
-      kabH(KabTable, {headers: ["الفاتورة", "التاريخ", "الصيدلية", "المندوب", "القيمة", "المسدّد", "المتبقي", "الحالة", ""],
+      kabH(KabTable, {key: "invoices:" + account, filterable: true, leadingFilters: extra, choiceHeaders: ["الصيدلية"],
+        searchText: Object.fromEntries(bills.map(bill => [bill.id, [bill.doc.distributor?.name, bill.doc.collector?.name].filter(Boolean).join(" ")])),
+        headers: ["الفاتورة", "التاريخ", "الصيدلية", "المندوب", "القيمة", "المسدّد", "المتبقي", "الحالة", ""],
         rows: invoiceRows(account), empty: "لا توجد فواتير مطابقة."}));
   }
 
@@ -1730,7 +1898,7 @@ function Wi({transport, onLock}) {
 
   function productPage() {
     return kabH(KabSection, {title: "المنتجات", actions: admin && button("إضافة منتج", () => editRecord("product"), {primary: true})},
-      kabH(KabTable, {headers: ["المنتج", "الرمز", "السعة", "سعر الصيدلي", "سعر العموم", "السعر الصافي", ""],
+      kabH(KabTable, {key: "products", filterable: true, headers: ["المنتج", "الرمز", "السعة", "سعر الصيدلي", "سعر العموم", "السعر الصافي", ""],
         rows: products.map(product => [product.id, product.name, product.code, product.unit, kabFmt(product.price),
           kabFmt(product.publicPrice), kabFmt(kabProductNetPrice(product)),
           admin && kabH("div", {className: "k5-actions"}, button("تعديل", () => editRecord("product", product)),
@@ -1748,7 +1916,7 @@ function Wi({transport, onLock}) {
             kabH(KabMetric, {label: "المتبقي على الحساب", amount: totals.outstanding}),
             kabH(KabMetric, {label: "الرصيد الإضافي", amount: totals.credit}))),
         kabH(KabSection, {title: "الأرصدة القديمة المسجّلة"},
-          kabH(KabTable, {headers: ["التاريخ", "الرصيد القديم", "البيان", ""],
+          kabH(KabTable, {key: "old-balances:" + party.id, filterable: true, headers: ["التاريخ", "الرصيد القديم", "البيان", ""],
             rows: state.docs.filter(item => item.kind === "party_opening" && item.source?.legacyBalanceImport && item.party?.id === party.id).map(item => {
               const signed = item.entries.filter(entry => entry.account === "1200" && entry.party === party.id)
                 .reduce((sum, entry) => sum + entry.debit - entry.credit, 0);
@@ -1771,9 +1939,7 @@ function Wi({transport, onLock}) {
     }
     const areaOptions = [...areaCounts].sort(([a], [b]) => a.localeCompare(b, "ar"))
       .map(([name, count]) => [name, name + " (" + kabFmt(count) + ")"]);
-    const needle = kabFold(pharmacyQuery);
-    return kabH(KabSection, {title: "الصيدليات", actions: button("إضافة صيدلية", () => editRecord("party"), {primary: true})},
-      kabH("div", {className: "k5-filters"},
+    const extra = kabH(Me.Fragment, null,
         field("المحافظة", kabH(KabSelect, {
           multiple: true, value: governorateFilter,
           options: governorateOptions.map(([value, name]) => [value, name + " (" + kabFmt(counts.get(value)) + ")"]),
@@ -1783,10 +1949,10 @@ function Wi({transport, onLock}) {
           multiple: true, value: areaFilter, options: areaOptions,
           placeholder: "كل المناطق", onChange: setAreaFilter
         })),
-        field("بحث باسم الصيدلية", kabH(KabInput, {type: "search", value: pharmacyQuery, onChange: setPharmacyQuery}))),
-      kabH(KabTable, {headers: ["الصيدلية", "الهاتف", "العنوان", "المحافظة", "عدد الطلبات", "إجمالي قيمة الطلبات", "المتبقي", "الرصيد الإضافي", ""],
-        rows: inGovernorate.filter(item => (!areaFilter.length || areaFilter.includes(item.area?.trim()))
-          && (!needle || kabFold(item.name).includes(needle))).map(item => {
+        (governorateFilter.length > 0 || areaFilter.length > 0) && button("مسح المحافظة والمنطقة", () => {setGovernorateFilter([]);setAreaFilter([]);}));
+    return kabH(KabSection, {title: "الصيدليات", actions: button("إضافة صيدلية", () => editRecord("party"), {primary: true})},
+      kabH(KabTable, {key: "pharmacies", filterable: true, leadingFilters: extra, choiceHeaders: [], headers: ["الصيدلية", "الهاتف", "العنوان", "المحافظة", "عدد الطلبات", "إجمالي قيمة الطلبات", "المتبقي", "الرصيد الإضافي", ""],
+        rows: inGovernorate.filter(item => !areaFilter.length || areaFilter.includes(item.area?.trim())).map(item => {
           const totals = kabAccountTotals(projected, item.id);
           return [item.id, button(kabPartyLabel(item), () => setAccountId(item.id)), item.phone || "—",
             item.address || "—", item.governorate || "—", kabFmt(orderTotals.get(item.id)?.count),
@@ -1798,7 +1964,7 @@ function Wi({transport, onLock}) {
 
   function peoplePage() {
     return kabH(KabSection, {title: "المندوبون والموزّعون", actions: button("إضافة شخص", () => editRecord("rep"), {primary: true})},
-      kabH(KabTable, {headers: ["الاسم", "الهاتف", "الدور", "نسبة المندوب", "نسبة الموزّع", "نسبة المحصّل", ""],
+      kabH(KabTable, {key: "people", filterable: true, headers: ["الاسم", "الهاتف", "الدور", "نسبة المندوب", "نسبة الموزّع", "نسبة المحصّل", ""],
         rows: state.reps.filter(person => !person.archived).map(person => [person.id, person.name, person.phone || "—",
           [person.isRep !== false && "مندوب", person.isDistributor && "موزّع", person.isCollector && "محصّل"].filter(Boolean).join(" / "),
           person.isRep !== false ? (person.repRate || 0) + "%" : "—",
@@ -1836,7 +2002,7 @@ function Wi({transport, onLock}) {
         type: "month", value: commissionMonth, onChange: value => setCommissionMonth(value || an().slice(0, 7))
       })))},
       kabH("p", {className: "k5-hint"}, "الفواتير والمتبقي حسب شهر إصدارها. المقبوض والعمولة حسب شهر القبض. لكل دور نسبة مستقلة."),
-      kabH(KabTable, {headers: ["الاسم", "الدور", "قيمة فواتير الشهر", "المقبوض في الشهر", "متبقي فواتير الشهر بنهايته", "النسبة %", "الملاحظات", "عمولة الشهر"],
+      kabH(KabTable, {key: "commissions", filterable: true, headers: ["الاسم", "الدور", "قيمة فواتير الشهر", "المقبوض في الشهر", "متبقي فواتير الشهر بنهايته", "النسبة %", "الملاحظات", "عمولة الشهر"],
         rows: rows.map(row => {
           const value = rateDrafts[row.key] ?? row.rate;
           const rate = kabTryNumber(() => kabPercent(value));
@@ -1853,7 +2019,7 @@ function Wi({transport, onLock}) {
 
   function receipts(account = "") {
     return kabH(KabSection, {title: "الدفعات", actions: button("تسجيل دفعة", () => newReceipt(account), {primary: true})},
-      kabH(KabTable, {headers: ["الرقم", "تاريخ القبض", "الصيدلية", "المبلغ", "طريقة الدفع", "قبض الدفعة", ""],
+      kabH(KabTable, {key: "receipts:" + account, filterable: true, headers: ["الرقم", "تاريخ القبض", "الصيدلية", "المبلغ", "طريقة الدفع", "قبض الدفعة", ""],
         rows: state.docs.filter(doc => ["receipt", "return_credit"].includes(doc.kind) && (!account || doc.party?.id === account)).reverse().map(doc =>
           [doc.id, doc.number, kabDisplayDate(doc.date), kabPartyLabel(doc.party), kabFmt(doc.total),
             doc.kind === "return_credit" ? "رصيد مرتجع" : doc.method === "bank" ? "بنك" : "نقدي",
@@ -1866,7 +2032,7 @@ function Wi({transport, onLock}) {
   function returnsPage(account = "") {
     return kabH(KabSection, {title: "المرتجعات", actions: button("إضافة مرتجع", () => newReturn(), {primary: true})},
       kabH("p", {className: "k5-hint"}, "المرتجع المستقل يُضاف إلى رصيد الصيدلية."),
-      kabH(KabTable, {headers: ["العملية", "التاريخ", "الصيدلية", "الفاتورة الأصلية", "قيمة المرتجع", ""],
+      kabH(KabTable, {key: "returns:" + account, filterable: true, headers: ["العملية", "التاريخ", "الصيدلية", "الفاتورة الأصلية", "قيمة المرتجع", ""],
         rows: state.docs.filter(doc => doc.kind === "sale_return" && (!account || doc.party?.id === account)).reverse().map(doc =>
           [doc.id, doc.number, kabDisplayDate(doc.date), kabPartyLabel(doc.party),
             billById.get(doc.original)?.doc.number || "—", kabFmt(doc.total),
@@ -1877,7 +2043,7 @@ function Wi({transport, onLock}) {
   function exchangesPage() {
     if (!admin) return null;
     return kabH(KabSection, {title: "التبديل", actions: button("فاتورة تبديل جديدة", newExchange, {primary: true})},
-      kabH(KabTable, {headers: ["التاريخ", "الصيدلية", "الأصناف والعدد", "ملاحظات", ""],
+      kabH(KabTable, {key: "exchanges", filterable: true, headers: ["التاريخ", "الصيدلية", "الأصناف والعدد", "ملاحظات", ""],
         rows: (state.exchangeNotes || []).slice().reverse().map(record => {
           const lines = record.lines || [{product: record.productId, name: record.product, qty: record.qty}];
           return [record.id, kabDisplayDate(record.date), record.party,
@@ -1922,21 +2088,21 @@ function Wi({transport, onLock}) {
         kabH(KabMetric, {label: "رصيد البنك", amount: Be(state, "1110")}),
         kabH(KabMetric, {label: "المصاريف المسجّلة", amount: kabSum(expenses, "total")})),
       kabH(KabSection, {title: "إجمالي الصيدليات حسب المحافظة"},
-        kabH(KabTable, {headers: ["المحافظة", "عدد الصيدليات", "عدد الطلبات", "إجمالي قيمة الطلبات", "المتبقي"],
+        kabH(KabTable, {key: "governorate-totals", filterable: true, headers: ["المحافظة", "عدد الصيدليات", "عدد الطلبات", "إجمالي قيمة الطلبات", "المتبقي"],
           rows: [...byGovernorate].sort(([a], [b]) => a.localeCompare(b, "ar")).map(([name, group]) =>
             [name, name || "بدون محافظة", kabFmt(group.pharmacies), kabFmt(group.orders), kabFmt(group.value), kabFmt(group.outstanding)])})),
       kabH(KabSection, {title: "دليل الحسابات"},
-        kabH(KabTable, {headers: ["الرمز", "الحساب", "مدين", "دائن"],
+        kabH(KabTable, {key: "accounts", filterable: true, headers: ["الرمز", "الحساب", "مدين", "دائن"],
           rows: visibleAccounts.map(([code, name]) => {
             const balance = Be(state, code);
             return [code, code, name, kabFmt(Math.max(balance, 0)), kabFmt(Math.max(-balance, 0))];
           })})),
       kabH(KabSection, {title: "المصاريف", actions: button("إضافة مصروف", () => openExpense(), {primary: true})},
-        kabH(KabTable, {headers: ["الرقم", "التاريخ", "البيان", "المبلغ", ""],
+        kabH(KabTable, {key: "expenses", filterable: true, headers: ["الرقم", "التاريخ", "البيان", "المبلغ", ""],
           rows: expenses.slice().reverse().map(doc => [doc.id, doc.number, kabDisplayDate(doc.date), doc.note, kabFmt(doc.total),
             kabH("div", {className: "k5-actions"}, button("تعديل", () => openExpense(doc)), button("حذف", () => removeDoc(doc)))])})),
       kabH(KabSection, {title: "قيود اليومية", actions: admin && button("إضافة قيد", () => openJournal(), {primary: true})},
-        kabH(KabTable, {headers: ["الرقم", "التاريخ", "البيان", "المبلغ", ""],
+        kabH(KabTable, {key: "journals", filterable: true, headers: ["الرقم", "التاريخ", "البيان", "المبلغ", ""],
           rows: journals.slice().reverse().map(doc => [doc.id, doc.number, kabDisplayDate(doc.date), doc.note, kabFmt(doc.total),
             admin && kabH("div", {className: "k5-actions"}, button("تعديل", () => openJournal(doc)), button("حذف", () => removeDoc(doc)))])})));
   }
@@ -1956,14 +2122,14 @@ function Wi({transport, onLock}) {
           button("تصدير البيانات JSON", () => dL("KAB-Finance-" + an() + ".json", JSON.stringify({state: {...state, exchangeNotes: undefined}}, null, 2)))),
         kabH("p", {className: "k5-hint"}, state.settings.company)),
       kabH(KabSection, {title: "المحذوفات"},
-        kabH(KabTable, {headers: ["السجل", "التاريخ / النوع", ""], rows: [
+        kabH(KabTable, {key: "trash", filterable: true, headers: ["السجل", "التاريخ / النوع", ""], rows: [
           ...trashed.map(item => [item.doc.id, item.doc.number, kabDisplayDate(item.doc.date), button("استعادة", () =>
             save({type: "document_restore", payload: {id: item.doc.id, reason: "استعادة المستند"}}), {disabled: busy})]),
           ...records.map(([entity, item]) => [item.id, item.name, {product: "منتج", party: "صيدلية", rep: "مندوب / موزّع"}[entity],
             admin && button("استعادة", () => save({type: "record_restore", payload: {entity, id: item.id}}), {disabled: busy})])
         ]})),
       kabH(KabSection, {title: "سجل العمليات"},
-        kabH(KabTable, {headers: ["التاريخ والوقت", "المستخدم", "الإجراء", "المرجع"], rows: state.audit.slice(-250).reverse().map(item =>
+        kabH(KabTable, {key: "audit", filterable: true, headers: ["التاريخ والوقت", "المستخدم", "الإجراء", "المرجع"], rows: state.audit.slice().reverse().map(item =>
           [item.id, new Date(item.at).toLocaleString("en-GB", {timeZone: "Asia/Amman"}), item.actor, item.what, item.ref])})));
   }
 
@@ -2004,14 +2170,7 @@ function Wi({transport, onLock}) {
   function saleForm(form, doc) {
     const totals = kabTryNumber(() => kabInvoiceAmounts(form));
     const bill = doc ? billById.get(doc.id) : null;
-    const date = kabTryNumber(() => kabReadDate(form.date)) || "9999-12-31";
-    const draft = {id: doc?.id || "draft", date, createdAt: doc?.createdAt || new Date().toISOString(),
-      createdOrder: doc ? doc.createdOrder || 0 : Number.MAX_SAFE_INTEGER};
-    const chronological = (doc ? state.docs.map(item => item.id === doc.id ? draft : item)
-      : [...state.docs, draft]).sort(kabOrder);
-    const earlier = chronological.slice(0, chronological.indexOf(draft));
-    const account = kabAccountTotals(kabProject({...state, docs: earlier}), form.party);
-    const previousBalance = account.outstanding - account.credit;
+    const previousBalance = priorBalance;
     const legacyBalance = !doc && form.legacyBalanceTouched && form.includePreviousBalance !== false
       ? kabTryNumber(() => kabSignedBalance(form.legacyBalance)) : 0;
     const prior = form.includePreviousBalance !== false
@@ -2456,12 +2615,21 @@ function kabInvoicePaper(doc, bill) {
 
   if (!returning) {
     const credits = new Map();
+    const priorReturnIds = new Set();
+    for (const lot of bill?.previousReturnCredits || []) {
+      const entry = lot.returnDocument;
+      if (!entry || !lot.amount) continue;
+      const credit = credits.get(entry.id) || {entry, applied: 0, previous: 0};
+      credit.previous += lot.amount;
+      credits.set(entry.id, credit);
+      priorReturnIds.add(entry.id);
+    }
     for (const lot of bill?.allocations || []) {
       const entry = lot.returnDocument;
       if (!entry) continue;
       const credit = credits.get(entry.id) || {entry, applied: 0, previous: 0};
       if (lot.appliedReturnCredit) credit.applied += lot.amount;
-      else credit.previous += lot.amount;
+      else if (!priorReturnIds.has(entry.id)) credit.previous += lot.amount;
       credits.set(entry.id, credit);
     }
 

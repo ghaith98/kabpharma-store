@@ -143,17 +143,15 @@ const context={bills:fixtures,invoiceQuery:'',statusFilter:[],repFilter:[],invoi
 const invoiceRows=vm.runInNewContext('('+invoiceRowsSource.trim()+')',context);
 const ids=account=>Array.from(invoiceRows(account),row=>row[0]);
 assert.deepEqual(ids(),['c','b','a']);
-context.invoiceSort='high';assert.deepEqual(ids(),['b','a','c']);
-context.invoiceSort='low';assert.deepEqual(ids(),['c','a','b']);
-context.statusFilter=['partial','credit'];assert.deepEqual(ids(),['a','b']);
-context.invoiceSort='high';assert.deepEqual(ids('p1'),['a']);
+context.statusFilter=['partial','credit'];assert.deepEqual(ids(),['b','a']);
+assert.deepEqual(ids('p1'),['a']);
 assert.deepEqual(fixtures.map(b=>b.remaining),[100,300,0]);
 // Keep the client and server note rules identical.
 const template=fs.readFileSync(new URL('../lib/finance/portable-template.html',import.meta.url),'utf8');
 const engineText=fs.readFileSync(new URL('../lib/finance/engine.mjs',import.meta.url),'utf8');
 const noteBranch=text=>text.slice(text.indexOf('  if (["rep_note", "rep_note_delete"]'),text.indexOf('  if (action.type === "exchange_note"'));
 assert.equal(noteBranch(template),noteBranch(engineText));
-console.log('PASS: note creation/edit/delete, authorization, persistence, financial isolation and remaining-balance sorting with combined filters.');
+console.log('PASS: note creation/edit/delete, authorization, persistence, financial isolation and invoice account/status filtering.');
 
 const formatNoteSource=ui.slice(ui.indexOf('function kabFormatNoteNumbers('),ui.indexOf('function KabNoteText('));
 const formatNote=vm.runInNewContext('('+formatNoteSource.trim()+')');

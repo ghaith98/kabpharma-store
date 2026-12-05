@@ -1,0 +1,75 @@
+نتائج المراجعة المحلية — 5 ديسمبر 2026
+نجح npm run check (exit code 0).
+ESLint: 0 errors, 67 existing warnings.
+بيئة البناء تستخدم إعدادات اتصال تجريبية، ولم تتصل ببيانات الشركة الحية.
+
+PASS: import preservation, invoice discount, partial/full payments, state round-trip, minimal writes, repeat setup, single import, concurrent-save guard, rollback and UI JavaScript syntax.
+PASS: paged browser loading, incremental save response and lost-response recovery.
+PASS: note creation/edit/delete, authorization, persistence, financial isolation and invoice account/status filtering.
+PASS: automatic note number grouping, Arabic digits, decimals, identifiers and exact large-number preservation.
+PASS: live note input, separator deletion and cursor restoration.
+PASS: debt/credit import without products, 1000+5000=6000, automatic next balance, payments, edit/delete/restore, atomic save and ledger reconciliation.
+PASS: old-balance correction/delete/restore, administrative authorization and matching client/server rules.
+PASS: complete prior-balance input, automatic same balance without duplication, zero, credit/debt transitions, invoice replay and ledger reconciliation.
+PASS: positive debt / negative credit convention, 5000+3000=8000, existing balances retained and no repeat prior balance.
+PASS: manual prior balance before later transactions, correct historical totals, stock chronology retained and closed periods protected.
+PASS server: 200 mixed sale/return/receipt/edit operations across 4 pharmacies, independent arithmetic after every operation, balanced documents, closed periods and immutable failed writes.
+PASS server: invoice print output retained, 1000 debt / 2000 return / 1500 receipt, payment edit-delete-restore, 30 invoice edits, stable return product/value, duplicate-row protection, historical-order recovery, prior-return visibility and ledger reconciliation.
+PASS client: 200 mixed sale/return/receipt/edit operations across 4 pharmacies, independent arithmetic after every operation, balanced documents, closed periods and immutable failed writes.
+PASS client: invoice print output retained, 1000 debt / 2000 return / 1500 receipt, payment edit-delete-restore, 30 invoice edits, stable return product/value, duplicate-row protection, historical-order recovery, prior-return visibility and ledger reconciliation.
+PASS: actual invoice component reuses projections for 30 quantity/note changes and recalculates correctly when the invoice date changes.
+PASS: refreshed saved data and switching pharmacies invalidate the prior-balance cache correctly.
+BENCH local: 10,000-row search + numeric sort median 39.3 ms (excludes browser rendering/network).
+PASS: table search, date boundaries, categorical filters, numeric/date sorts, Arabic digits, immutable data, scoped keys, empty-table reset controls, 50-row pagination and unfiltered invoice-edit lines.
+PASS: interactive next-page/search/reset/show-all handlers and page clamping after upstream data changes.
+PASS: 200 pharmacies / 1,000 sales / 500 returns / 1,000 receipts, all balances match independent arithmetic and storage round-trip.
+BENCH local: 2,500-document projection median 5.4 ms; excludes browser rendering, server writes and Cloudflare/network latency.
+PASS Stock: portable import/export, stock quantities, negative-stock rejection, exact profits, historical pricing, restore, atomic rollback, concurrency, lost-response idempotency, admin access, DB isolation and generated browser transport.
+Scroll persistence checks passed: batching, final position, route ownership, cleanup.
+Coupon SQL checks passed: targeting, first orders, pending/delivered, cancel/reject release, reactivation, explicit profile, rerun.
+Welcome visit checks passed: 10-second delay, navigation/reload persistence, new visits, unavailable storage, excluded routes.
+Cart and per-size availability checks passed: product flag, ignored legacy quantities, size selection, missing product/size, invalid price and lookup failure.
+Brand Mix & Match checks passed: three selected units, cheapest variant, brand and sale exclusions, repetitions and cap, competing offers, coupon stacking and legacy mode.
+Checkout session checks passed: isolated accounts, old/malformed drafts, logout cleanup, own-account restore, both order routes reject switched/missing accounts, open-tab storage/focus guards.
+Auth form checks passed: phone/email login/signup empty, account resets, cross-tab/back-cache, quota fallback, abandoned requests, late profile response cannot undo logout.
+Mobile payment checks passed: single coupon/form, summary disclosure, coupon Enter, payment switching, unavailable items and updating totals prevent confirmation, Arabic/English rendering.
+Responsive image checks passed: 156 layout/breakpoint cases, DPR 1/2/3 with actual Next.js srcsets, tablet sharpness, desktop caps and picture source hints.
+Delivery ownership checks passed: legacy backfill, private revision counter, permissions, exact owner access, stale requests, competing claims, admin attribution, reset and preserved history.
+Order feed checks passed: changed-only list refresh, 5-second polling, background pause, visibility resume, retry, no overlapping requests and unmount cleanup.
+✓ Compiled successfully in 1883ms
+  Generating static pages using 8 workers (0/87) ...
+  Generating static pages using 8 workers (21/87) 
+  Generating static pages using 8 workers (43/87) 
+  Generating static pages using 8 workers (65/87) 
+✓ Generating static pages using 8 workers (87/87) in 61s
+
+التحقق بعد تصحيح تزامن التحميل والحفظ:
+نجحت اختبارات Finance وفحص ESLint للملفات الجديدة وبناء الإنتاج (exit code 0).
+PASS: import preservation, invoice discount, partial/full payments, state round-trip, minimal writes, repeat setup, single import, concurrent-save guard, rollback and UI JavaScript syntax.
+PASS: paged browser loading, incremental save response and lost-response recovery.
+PASS: note creation/edit/delete, authorization, persistence, financial isolation and invoice account/status filtering.
+PASS: automatic note number grouping, Arabic digits, decimals, identifiers and exact large-number preservation.
+PASS: live note input, separator deletion and cursor restoration.
+PASS: debt/credit import without products, 1000+5000=6000, automatic next balance, payments, edit/delete/restore, atomic save and ledger reconciliation.
+PASS: old-balance correction/delete/restore, administrative authorization and matching client/server rules.
+PASS: complete prior-balance input, automatic same balance without duplication, zero, credit/debt transitions, invoice replay and ledger reconciliation.
+PASS: positive debt / negative credit convention, 5000+3000=8000, existing balances retained and no repeat prior balance.
+PASS: manual prior balance before later transactions, correct historical totals, stock chronology retained and closed periods protected.
+PASS server: 200 mixed sale/return/receipt/edit operations across 4 pharmacies, independent arithmetic after every operation, balanced documents, closed periods and immutable failed writes.
+PASS server: invoice print output retained, 1000 debt / 2000 return / 1500 receipt, payment edit-delete-restore, 30 invoice edits, stable return product/value, duplicate-row protection, historical-order recovery, prior-return visibility and ledger reconciliation.
+PASS client: 200 mixed sale/return/receipt/edit operations across 4 pharmacies, independent arithmetic after every operation, balanced documents, closed periods and immutable failed writes.
+PASS client: invoice print output retained, 1000 debt / 2000 return / 1500 receipt, payment edit-delete-restore, 30 invoice edits, stable return product/value, duplicate-row protection, historical-order recovery, prior-return visibility and ledger reconciliation.
+PASS: actual invoice component reuses projections for 30 quantity/note changes and recalculates correctly when the invoice date changes.
+PASS: refreshed saved data and switching pharmacies invalidate the prior-balance cache correctly.
+BENCH local: 10,000-row search + numeric sort median 46.9 ms (excludes browser rendering/network).
+PASS: table search, date boundaries, categorical filters, numeric/date sorts, Arabic digits, immutable data, scoped keys, empty-table reset controls, 50-row pagination and unfiltered invoice-edit lines.
+PASS: interactive next-page/search/reset/show-all handlers and page clamping after upstream data changes.
+PASS: 200 pharmacies / 1,000 sales / 500 returns / 1,000 receipts, all balances match independent arithmetic and storage round-trip.
+BENCH local: 2,500-document projection median 1.6 ms; excludes browser rendering, server writes and Cloudflare/network latency.
+PASS: delayed refresh after confirmed payment, subsequent invoice edit, reversed concurrent refreshes and external payment edit retain the newest revision and correct balance.
+✓ Compiled successfully in 1904ms
+  Generating static pages using 8 workers (0/87) ...
+  Generating static pages using 8 workers (21/87) 
+  Generating static pages using 8 workers (43/87) 
+  Generating static pages using 8 workers (65/87) 
+✓ Generating static pages using 8 workers (87/87) in 53s

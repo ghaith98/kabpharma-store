@@ -35,6 +35,9 @@ function kabCloudTransport(notify) {
           for(const row of page.rows)fresh.set(row.key,row);
           after=page.cursor;
           if(!after){
+            // An older read can finish after a confirmed save or a newer read.
+            // Never replace the newer local snapshot with that delayed response.
+            if(packet && packet.version>expected)return packet;
             const state=decodeState([...fresh.values()]);gd(state);
             packet={format:'kab-finance-local',id:page.meta.packet_id,actor:page.meta.owner,version:expected,state};
             records=fresh;version=expected;return packet;

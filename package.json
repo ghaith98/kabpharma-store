@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run test:stock && npm run lint && npm run test:scroll && npm run test:coupons && npm run test:availability && npm run test:checkout && npm run test:auth-forms && npm run test:mobile-payment && npm run test:responsive-images && npm run test:admin-customers && npm run test:delivery-ownership && npm run build",
+    "check": "npm run typecheck && npm run test:finance && npm run test:stock && npm run lint && npm run test:scroll && npm run test:coupons && npm run test:availability && npm run test:checkout && npm run test:auth-forms && npm run test:mobile-payment && npm run test:responsive-images && npm run test:admin-customers && npm run test:delivery-ownership && npm run build",
     "test:scroll": "node scripts/check-scroll-scheduler.mjs",
     "test:coupons": "node scripts/check-coupon-database.mjs && node scripts/check-welcome-visit.mjs",
     "test:availability": "node scripts/check-cart-availability.mjs && node scripts/check-variant-stock-database.mjs && node scripts/check-brand-promotion-migration.mjs",
@@ -18,7 +18,7 @@
     "test:responsive-images": "node scripts/check-responsive-images.mjs",
     "test:admin-customers": "node scripts/check-admin-customer-details.mjs",
     "test:delivery-ownership": "node scripts/check-delivery-ownership.mjs && node scripts/check-order-feed.mjs",
-    "test:finance": "node scripts/build-finance-ui.mjs && node scripts/check-finance.mjs",
+    "test:finance": "node scripts/build-finance-ui.mjs && node scripts/check-finance.mjs && node scripts/check-finance-editing.mjs && node scripts/check-finance-filters.mjs && node scripts/check-finance-performance.mjs && node scripts/check-finance-transport-race.mjs",
     "test:stock": "node scripts/build-stock-ui.mjs && node scripts/check-stock.mjs"
   },
   "dependencies": {
