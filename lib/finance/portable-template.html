@@ -633,6 +633,10 @@ function kabNextDocumentNumber(state, kind) {
 }
 
 // FIFO balances with dated credit lots. Dates on credit follow the original collection.
+function kabPreviousReturnBalance(customer) {
+  return (customer?.wallet || []).reduce((sum, lot) => sum + (lot.returnDocument ? lot.amount : 0), 0);
+}
+
 function kabProject(state) {
   state = kabStableCreationOrder(state);
   const bills = new Map();
@@ -720,6 +724,9 @@ function kabProject(state) {
         else {
           let debt = change;
           for (const lot of customer.wallet) {
+            // A separately entered prior balance excludes these return credits.
+            // Keep their identity and deduct them only through their own credit lots.
+            if (doc.source.preserveReturnCredits && lot.returnDocument) continue;
             const used = Math.min(debt, lot.amount);
             debt -= used; lot.amount -= used;
             if (!debt) break;
@@ -958,6 +965,18 @@ function Qi(state, action, actor, replay) {
   state = kabStableReturnReplay(kabStableCreationOrder(kabRemoveOldExchanges(state)), action);
   const payload = action.payload || {};
   if (!state.members.some(person => person.email.toLowerCase() === actor.toLowerCase())) throw Error("لا توجد صلاحية.");
+  if (action.type === "sale_with_separate_prior_balance") {
+    const document = payload.document;
+    if (!document || document.kind !== "sale" || !document.salesWorkflow || document.includePreviousBalance === false) throw Error("اختر فاتورة مبيعات مع الرصيد السابق.");
+    const previous = kabSignedBalance(payload.previousBalance);
+    const customer = kabProject({...state, docs: state.docs.filter(doc => doc.date <= document.date)}).parties.get(document.party);
+    const returns = kabPreviousReturnBalance(customer);
+    // The entered prior balance excludes returns. Legacy target uses the
+    // opposite sign, so pass the complete net balance without reapplying returns.
+    return Qi(state, {type: "sale_with_previous_balance", payload: {
+      document, previousBalance: String(returns - previous), preserveReturnCredits: true
+    }}, actor);
+  }
   if (action.type === "sale_with_prior_debt_balance") {
     // New input convention: positive = debt, negative = customer credit.
     // Retain the older action's convention for any already-open older clients.
@@ -982,6 +1001,7 @@ function Qi(state, action, actor, replay) {
     }}, actor);
     const correction = corrected.docs.at(-1);
     correction.source.balanceCorrection = true;
+    if (payload.preserveReturnCredits) correction.source.preserveReturnCredits = true;
     correction.note = correction.source.note = "تسوية الرصيد السابق قبل الفاتورة";
     return Qi(corrected, {type: "document", payload: document}, actor);
   }
@@ -1510,8 +1530,9 @@ function kabDraftPriorBalance(state, doc, value, party) {
     const chronological = (doc ? orderedState.docs.map(item => item.id === doc.id ? draft : item)
       : [...orderedState.docs, draft]).sort(kabOrder);
     const earlier = chronological.slice(0, chronological.indexOf(draft));
-    const account = kabAccountTotals(kabProject({...state, docs: earlier}), party);
-  return account.outstanding - account.credit;
+    const projected = kabProject({...state, docs: earlier});
+    const account = kabAccountTotals(projected, party);
+  return {net: account.outstanding - account.credit, returns: kabPreviousReturnBalance(projected.parties.get(party))};
 }
 
 function Wi({transport, onLock}) {
@@ -1534,8 +1555,8 @@ function Wi({transport, onLock}) {
   const lock = Me.useRef(false);
   const state = workspace?.state;
   const projected = Me.useMemo(() => state ? kabProject(state) : null, [state]);
-  const priorBalance = Me.useMemo(() => state && modal?.type === "sale"
-    ? kabDraftPriorBalance(state, modal.doc, modal.form.date, modal.form.party) : 0,
+  const priorBalances = Me.useMemo(() => state && modal?.type === "sale"
+    ? kabDraftPriorBalance(state, modal.doc, modal.form.date, modal.form.party) : {net: 0, returns: 0},
     [state, modal?.type, modal?.doc, modal?.form.date, modal?.form.party]);
 
   async function reload() {
@@ -1793,7 +1814,7 @@ function Wi({transport, onLock}) {
         action = doc
           ? {type: "document_edit", payload: {id: doc.id, reason: "تعديل المستند", document, receipt, returning}}
           : type === "sale" && form.legacyBalanceTouched && form.includePreviousBalance !== false
-            ? {type: "sale_with_prior_debt_balance", payload: {document, previousBalance: form.legacyBalance}}
+            ? {type: "sale_with_separate_prior_balance", payload: {document, previousBalance: form.legacyBalance}}
             : {type: "document", payload: document};
       }
       if (await save(action)) setModal(null);
@@ -2170,7 +2191,9 @@ function Wi({transport, onLock}) {
   function saleForm(form, doc) {
     const totals = kabTryNumber(() => kabInvoiceAmounts(form));
     const bill = doc ? billById.get(doc.id) : null;
-    const previousBalance = priorBalance;
+    const previousReturnBalance = priorBalances.returns;
+    const previousBalance = priorBalances.net + previousReturnBalance;
+    const priorReturns = form.includePreviousBalance !== false ? previousReturnBalance : 0;
     const legacyBalance = !doc && form.legacyBalanceTouched && form.includePreviousBalance !== false
       ? kabTryNumber(() => kabSignedBalance(form.legacyBalance)) : 0;
     const prior = form.includePreviousBalance !== false
@@ -2279,17 +2302,18 @@ function Wi({transport, onLock}) {
         readOnly: !!doc, disabled: form.includePreviousBalance === false, dir: "ltr", inputMode: "text",
         onChange: value => setModal(current => ({...current, form: {...current.form,
           legacyBalance: value, legacyBalanceTouched: true}}))
-      }), {hint: doc ? "الرصيد السابق محسوب من الحركات المسجّلة."
-        : form.legacyBalanceTouched ? "هذا هو كامل الرصيد قبل الفاتورة الجديدة: الموجب دين على الصيدلية والسالب رصيد لصالحها."
-        : "الرصيد قبل هذه الفاتورة: الموجب دين والسالب رصيد للصيدلية. يمكنك إدخال الرصيد السابق الصحيح يدوياً."}),
+      }), {hint: "الرصيد قبل خصم المرتجعات: الموجب دين والسالب رصيد للصيدلية. لا تطرح المرتجع من هذه الخانة."}),
+      field("رصيد المرتجعات", kabH(KabInput, {value: kabFmt(priorReturns), readOnly: true, dir: "ltr"}),
+        {hint: "محسوب من المرتجعات المسجّلة، ويُخصم مرة واحدة من المجموع."}),
       noteField(form),
       totals && kabH("div", {className: "k5-wide k5-invoice-totals"},
         kabH("span", null, "قيمة الفاتورة ", kabH("bdi", null, kabFmt(totals.gross))),
         kabH("span", null, "خصم الصيدلية ", kabH("bdi", null, kabFmt(totals.discount))),
         prior !== 0 && kabH("span", null, "الرصيد السابق ", kabH("bdi", null, kabFmt(prior))),
+        priorReturns > 0 && kabH("span", null, "رصيد المرتجعات ", kabH("bdi", null, kabFmt(-priorReturns))),
         (bill?.returned || returnAmount) > 0 && kabH("span", null, "المرتجعات ", kabH("bdi", null, kabFmt((bill?.returned || 0) + returnAmount))),
         bill?.returnCreditApplied > 0 && kabH("span", null, "رصيد مرتجع مطبّق ", kabH("bdi", null, kabFmt(bill.returnCreditApplied))),
-        kabH("strong", null, "المجموع الكلي ", kabH("bdi", null, kabFmt(totals.total + prior - (bill?.returned || 0) - returnAmount - (bill?.returnCreditApplied || 0))))));
+        kabH("strong", null, "المجموع الكلي ", kabH("bdi", null, kabFmt(totals.total + prior - priorReturns - (bill?.returned || 0) - returnAmount - (bill?.returnCreditApplied || 0))))));
   }
 
   function returnForm(form, doc, embedded = false) {
@@ -2655,6 +2679,8 @@ function kabInvoicePaper(doc, bill) {
   const gross = doc.gross ?? doc.total + (doc.discount || 0);
   const prior = returning || doc.source?.includePreviousBalance === false ? 0
     : bill?.previousBalance ?? -(bill?.creditAtIssue || 0);
+  const priorReturns = returning || doc.source?.includePreviousBalance === false ? 0
+    : (bill?.previousReturnCredits || []).reduce((sum, lot) => sum + lot.amount, 0);
   const returned = returning ? 0 : bill?.returned || 0;
   const returnCredit = returning ? 0 : bill?.returnCreditApplied || 0;
   function amount(label, value, total = false) {
@@ -2665,7 +2691,8 @@ function kabInvoicePaper(doc, bill) {
   amount(returning ? "قيمة المرتجع" : "قيمة الفاتورة", gross);
   if (!returning && doc.discount > 0) amount("خصم الصيدلية", doc.discount);
   if (returned > 0) amount("المرتجعات", returned);
-  if (prior !== 0) amount("الرصيد السابق", prior);
+  if (prior !== 0 || priorReturns > 0) amount("الرصيد السابق", prior + priorReturns);
+  if (priorReturns > 0) amount("رصيد المرتجعات", -priorReturns);
   if (returnCredit > 0) amount("رصيد مرتجع مطبّق", returnCredit);
   amount("المجموع الكلي", doc.total - returned + prior - returnCredit, true);
   bottom.append(totals);

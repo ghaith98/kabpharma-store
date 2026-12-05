@@ -73,3 +73,47 @@ PASS: delayed refresh after confirmed payment, subsequent invoice edit, reversed
   Generating static pages using 8 workers (43/87) 
   Generating static pages using 8 workers (65/87) 
 ✓ Generating static pages using 8 workers (87/87) in 53s
+
+فصل الرصيد السابق ورصيد المرتجعات — التحقق النهائي:
+نجح npm run check (exit code 0)، ثم نجحت حالات تعديل المرتجع وترحيل الجزء المتبقي الإضافية وفحص ESLint لملفها.
+PASS: import preservation, invoice discount, partial/full payments, state round-trip, minimal writes, repeat setup, single import, concurrent-save guard, rollback and UI JavaScript syntax.
+PASS: paged browser loading, incremental save response and lost-response recovery.
+PASS: note creation/edit/delete, authorization, persistence, financial isolation and invoice account/status filtering.
+PASS: automatic note number grouping, Arabic digits, decimals, identifiers and exact large-number preservation.
+PASS: live note input, separator deletion and cursor restoration.
+PASS: debt/credit import without products, 1000+5000=6000, automatic next balance, payments, edit/delete/restore, atomic save and ledger reconciliation.
+PASS: old-balance correction/delete/restore, administrative authorization and matching client/server rules.
+PASS: complete prior-balance input, automatic same balance without duplication, zero, credit/debt transitions, invoice replay and ledger reconciliation.
+PASS: positive debt / negative credit convention, 5000+3000=8000, existing balances retained and no repeat prior balance.
+PASS: manual prior balance before later transactions, correct historical totals, stock chronology retained and closed periods protected.
+PASS server: separate 905000 prior / 205000 return, manual import before or after return, signed credit/debt, zero, multiple returns and cash credit, one deduction, invoice/payment edits, delete/recreate, next invoice, print rows and balanced ledger.
+PASS server: 200 mixed sale/return/receipt/edit operations across 4 pharmacies, independent arithmetic after every operation, balanced documents, closed periods and immutable failed writes.
+PASS server: invoice print output retained, 1000 debt / 2000 return / 1500 receipt, payment edit-delete-restore, 30 invoice edits, stable return product/value, duplicate-row protection, historical-order recovery, prior-return visibility and ledger reconciliation.
+PASS client: separate 905000 prior / 205000 return, manual import before or after return, signed credit/debt, zero, multiple returns and cash credit, one deduction, invoice/payment edits, delete/recreate, next invoice, print rows and balanced ledger.
+PASS client: 200 mixed sale/return/receipt/edit operations across 4 pharmacies, independent arithmetic after every operation, balanced documents, closed periods and immutable failed writes.
+PASS client: invoice print output retained, 1000 debt / 2000 return / 1500 receipt, payment edit-delete-restore, 30 invoice edits, stable return product/value, duplicate-row protection, historical-order recovery, prior-return visibility and ledger reconciliation.
+PASS: actual invoice component reuses projections for 30 quantity/note changes and recalculates correctly when the invoice date changes.
+PASS: refreshed saved data and switching pharmacies invalidate the prior-balance cache correctly.
+PASS: real form fields, separate read-only return balance, 905000 entry, 1700000 preview, real submit/server save, reopened invoice and matching print; disabling previous balance excludes both components.
+PASS: separate-balance correction metadata survives the real record encoding/decoding storage round-trip.
+BENCH local: 10,000-row search + numeric sort median 42.8 ms (excludes browser rendering/network).
+PASS: table search, date boundaries, categorical filters, numeric/date sorts, Arabic digits, immutable data, scoped keys, empty-table reset controls, 50-row pagination and unfiltered invoice-edit lines.
+PASS: interactive next-page/search/reset/show-all handlers and page clamping after upstream data changes.
+PASS: 200 pharmacies / 1,000 sales / 500 returns / 1,000 receipts, all balances match independent arithmetic and storage round-trip.
+BENCH local: 2,500-document projection median 3.1 ms; excludes browser rendering, server writes and Cloudflare/network latency.
+PASS: delayed refresh after confirmed payment, subsequent invoice edit, reversed concurrent refreshes and external payment edit retain the newest revision and correct balance.
+PASS Stock: portable import/export, stock quantities, negative-stock rejection, exact profits, historical pricing, restore, atomic rollback, concurrency, lost-response idempotency, admin access, DB isolation and generated browser transport.
+✖ 67 problems (0 errors, 67 warnings)
+✓ Compiled successfully in 2.8s
+
+فحوصات الحالات الإضافية بعد تحديث الاختبارات:
+PASS server: separate 905000 prior / 205000 return, manual import before or after return, signed credit/debt, zero, multiple returns and cash credit, one deduction, invoice/payment edits, delete/recreate, next invoice, print rows and balanced ledger.
+PASS server: 200 mixed sale/return/receipt/edit operations across 4 pharmacies, independent arithmetic after every operation, balanced documents, closed periods and immutable failed writes.
+PASS server: invoice print output retained, 1000 debt / 2000 return / 1500 receipt, payment edit-delete-restore, 30 invoice edits, stable return product/value, duplicate-row protection, historical-order recovery, prior-return visibility and ledger reconciliation.
+PASS client: separate 905000 prior / 205000 return, manual import before or after return, signed credit/debt, zero, multiple returns and cash credit, one deduction, invoice/payment edits, delete/recreate, next invoice, print rows and balanced ledger.
+PASS client: 200 mixed sale/return/receipt/edit operations across 4 pharmacies, independent arithmetic after every operation, balanced documents, closed periods and immutable failed writes.
+PASS client: invoice print output retained, 1000 debt / 2000 return / 1500 receipt, payment edit-delete-restore, 30 invoice edits, stable return product/value, duplicate-row protection, historical-order recovery, prior-return visibility and ledger reconciliation.
+PASS: actual invoice component reuses projections for 30 quantity/note changes and recalculates correctly when the invoice date changes.
+PASS: refreshed saved data and switching pharmacies invalidate the prior-balance cache correctly.
+PASS: real form fields, separate read-only return balance, 905000 entry, 1700000 preview, real submit/server save, reopened invoice and matching print; disabling previous balance excludes both components.
+PASS: separate-balance correction metadata survives the real record encoding/decoding storage round-trip.

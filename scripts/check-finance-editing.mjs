@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 import * as server from '../lib/finance/engine.mjs';
+import {encodeState,decodeState} from '../lib/finance/records.mjs';
 const html=fs.readFileSync(new URL('../lib/finance/portable-template.html',import.meta.url),'utf8');
 const client=vm.createContext({crypto:globalThis.crypto,structuredClone,Date,Intl,console,TextEncoder,TextDecoder,an:()=>new Date().toISOString().slice(0,10)});
 const start=html.indexOf('var Ht='),end=html.indexOf('const kabH =',start);
@@ -194,6 +195,87 @@ for(const [runtime,api] of [['server',server],['client',client.api]]) {
  const cashPaper=print.kabInvoicePaper(cashBill.doc,cashBill);
  assert.ok(walk(cashPaper).find(n=>n.className==='k5-paper-returns'),'Historical return details must not depend on current payment allocation');
  assert.equal(balance(cashSale),-2000);
+ // Previous balance and independent return credit stay separate, including a
+ // manual import made after the return. This reproduces the newly reported gap.
+ function paperRow(paper,label){const totals=walk(paper).find(n=>n.className==='k5-paper-totals');return totals.children.find(n=>n.children[0]?.textContent===label)?.children[1]?.textContent;}
+ function returnedPrior(bill){return bill.previousReturnCredits.reduce((sum,lot)=>sum+lot.amount,0);}
+ for(const alreadyImported of [false,true]){
+  let split=setup();const owner=split.parties[0].id,product=split.products[0].id;
+  if(alreadyImported)split=act(split,'document',{kind:'party_opening',date:'2026-12-01',party:owner,total:905000,reverse:false});
+  split=act(split,'document',{kind:'sale_return',salesWorkflow:true,date:'2026-12-02',party:owner,lines:[{product,qty:205,price:1000,publicPrice:2000}]});
+  const returnId=split.docs.at(-1).id;
+  const salePayload={...sale(split,1000),date:'2026-12-05'};
+  split=act(split,'sale_with_separate_prior_balance',{document:salePayload,previousBalance:'905,000'});
+  const saleId=split.docs.at(-1).id;
+  let bill=reconcile(split).bills.get(saleId);
+  assert.equal(bill.previousBalance,700000);assert.equal(returnedPrior(bill),205000);
+  assert.equal(bill.previousBalance+returnedPrior(bill),905000);
+  assert.equal(balance(split),1700000,'905000 + 1000000 - 205000, with one return deduction');
+  assert.equal(split.docs.filter(d=>d.kind==='party_opening').length,1,'An existing correct opening must not be duplicated');
+  if(!alreadyImported)assert.equal(split.docs.find(d=>d.kind==='party_opening').source.preserveReturnCredits,true);
+  let paper=print.kabInvoicePaper(bill.doc,bill);
+  assert.equal(paperRow(paper,'الرصيد السابق'),'905,000 ل.س');
+  assert.equal(paperRow(paper,'رصيد المرتجعات'),'-205,000 ل.س');
+  assert.equal(paperRow(paper,'المجموع الكلي'),'1,700,000 ل.س');
+  assert.equal(walk(paper).filter(n=>n.className==='k5-paper-return-ref').length,1,'One visible return detail, without duplicating its snapshot and allocation');
+  for(let n=0;n<3;n++){
+   split=edit(split,saleId,{...invoicePayload(split.docs.find(d=>d.id===saleId)),note:'Separate balances '+n});
+   bill=reconcile(split).bills.get(saleId);assert.equal(returnedPrior(bill),205000);assert.equal(balance(split),1700000);
+  }
+  const originalReturn=split.docs.find(d=>d.id===returnId);
+  split=edit(split,returnId,{...originalReturn.source,lines:originalReturn.source.lines.map(line=>({...line,qty:200}))});
+  bill=reconcile(split).bills.get(saleId);assert.equal(returnedPrior(bill),200000);assert.equal(bill.previousBalance,705000);assert.equal(balance(split),1705000);
+  split=edit(split,returnId,{...split.docs.find(d=>d.id===returnId).source,lines:originalReturn.source.lines});
+  bill=reconcile(split).bills.get(saleId);assert.equal(returnedPrior(bill),205000);assert.equal(bill.previousBalance,700000);assert.equal(balance(split),1700000);
+  split=act(split,'document',{kind:'receipt',salesWorkflow:true,date:'2026-12-05',party:owner,invoice:saleId,method:'cash',total:150000});
+  const paidId=split.docs.at(-1).id;assert.equal(balance(split),1550000);
+  split=edit(split,paidId,{...split.docs.at(-1).source,total:200000});assert.equal(balance(split),1500000);
+  bill=reconcile(split).bills.get(saleId);assert.equal(returnedPrior(bill),205000);
+  split=act(split,'document_delete',{id:paidId,reason:'Regression'});assert.equal(balance(split),1700000);
+  split=act(split,'document_delete',{id:saleId,reason:'Regression'});assert.equal(balance(split),700000);
+  split=act(split,'document',salePayload);
+  const recreated=split.docs.at(-1).id;bill=reconcile(split).bills.get(recreated);
+  assert.equal(bill.previousBalance,700000);assert.equal(returnedPrior(bill),205000);assert.equal(balance(split),1700000);
+  paper=print.kabInvoicePaper(bill.doc,bill);
+  assert.ok(walk(paper).some(n=>n.className==='k5-paper-return-ref'&&n.textContent.includes(split.docs.find(d=>d.id===returnId).number)),'Return detail survives deleting and recreating the sale');
+  split=act(split,'document',salePayload);bill=reconcile(split).bills.get(split.docs.at(-1).id);
+  assert.equal(returnedPrior(bill),0,'Consumed return credit must not be deducted again on the next sale');
+  assert.equal(bill.previousBalance,1700000);assert.equal(balance(split),2700000);
+ }
+ for(const prior of [-905000,-700000,0,700000]){
+  let split=setup();const owner=split.parties[0].id;
+  split=act(split,'document',{kind:'sale_return',salesWorkflow:true,date:'2026-12-02',party:owner,lines:[{product:split.products[0].id,qty:205,price:1000,publicPrice:2000}]});
+  split=act(split,'sale_with_separate_prior_balance',{document:{...sale(split,1000),date:'2026-12-05'},previousBalance:String(prior)});
+  const bill=reconcile(split).bills.get(split.docs.at(-1).id);
+  assert.equal(bill.previousBalance,prior-205000);assert.equal(returnedPrior(bill),205000);
+  assert.equal(balance(split),1000000+prior-205000);
+  const paper=print.kabInvoicePaper(bill.doc,bill);
+  assert.equal(paperRow(paper,'الرصيد السابق'),new Intl.NumberFormat('en-US').format(prior)+' ل.س');
+  assert.equal(paperRow(paper,'رصيد المرتجعات'),'-205,000 ل.س');
+ }
+ // A return larger than one sale carries its unused portion forward, while
+ // the full account follows prior debt + sales - one total return deduction.
+ let carry=setup();const carryParty=carry.parties[0].id;
+ carry=act(carry,'document',{kind:'sale_return',salesWorkflow:true,date:'2026-12-02',party:carryParty,lines:[{product:carry.products[0].id,qty:205,price:1000,publicPrice:2000}]});
+ carry=act(carry,'sale_with_separate_prior_balance',{document:{...sale(carry,100),date:'2026-12-05'},previousBalance:'905000'});
+ let carryBill=reconcile(carry).bills.get(carry.docs.at(-1).id);assert.equal(returnedPrior(carryBill),205000);assert.equal(balance(carry),800000);
+ carry=act(carry,'document',{...sale(carry,100),date:'2026-12-05'});
+ carryBill=reconcile(carry).bills.get(carry.docs.at(-1).id);assert.equal(returnedPrior(carryBill),105000);assert.equal(carryBill.previousBalance,800000);assert.equal(balance(carry),900000);
+ carry=act(carry,'document',{...sale(carry,100),date:'2026-12-05'});
+ carryBill=reconcile(carry).bills.get(carry.docs.at(-1).id);assert.equal(returnedPrior(carryBill),5000);assert.equal(balance(carry),1000000);
+ // Several returns plus unrelated customer cash credit remain distinguishable.
+ let split=setup();const splitParty=split.parties[0].id;
+ for(const qty of [205,10])split=act(split,'document',{kind:'sale_return',salesWorkflow:true,date:'2026-12-02',party:splitParty,lines:[{product:split.products[0].id,qty,price:1000,publicPrice:2000}]});
+ split=act(split,'document',{kind:'receipt',salesWorkflow:true,date:'2026-12-03',party:splitParty,method:'cash',total:50000});
+ split=act(split,'sale_with_separate_prior_balance',{document:{...sale(split,1000),date:'2026-12-05'},previousBalance:'905000'});
+ const splitBill=reconcile(split).bills.get(split.docs.at(-1).id);
+ assert.equal(returnedPrior(splitBill),215000);assert.equal(splitBill.previousBalance,690000);assert.equal(balance(split),1690000);
+ assert.equal(walk(print.kabInvoicePaper(splitBill.doc,splitBill)).filter(n=>n.className==='k5-paper-return-ref').length,2);
+ const invalidSnapshot=JSON.stringify(split);
+ assert.throws(()=>applyAction(split,{type:'sale_with_separate_prior_balance',payload:{document:{...sale(split),lines:[]},previousBalance:'1000000'}},actor));
+ assert.equal(JSON.stringify(split),invalidSnapshot,'A failed combined save must not leave a partial prior-balance correction');
+ assert.throws(()=>applyAction({...split,settings:{...split.settings,closedThrough:'2026-12-05'}},{type:'sale_with_separate_prior_balance',payload:{document:{...sale(split),date:'2026-12-05'},previousBalance:'1000000'}},actor));
+ console.log('PASS '+runtime+': separate 905000 prior / 205000 return, manual import before or after return, signed credit/debt, zero, multiple returns and cash credit, one deduction, invoice/payment edits, delete/recreate, next invoice, print rows and balanced ledger.');
  // Independent arithmetic oracle across multiple pharmacies and repeated edits.
  // Expected balances are calculated from inputs, not from the engine's entries.
  let mixed=setup();
@@ -250,20 +332,64 @@ hookValues[6]={type:'sale',doc:null,form:{date:'05/12/2026',party:typedState.par
 vm.runInContext('globalThis.projectCalls=0; const originalProjection=kabProject; kabProject=function(state){projectCalls++;return originalProjection(state);};',client);
 function renderWi(){hookSlot=0;memoSlot=0;return client.Wi({transport:{},onLock:()=>{}});}
 renderWi();assert.equal(client.projectCalls,2,'Initial render computes state and prior projection once');
-const initialPrior=memoValues[1].value;assert.equal(initialPrior,1000);
+const initialPrior=memoValues[1].value.net;assert.equal(initialPrior,1000);
 for(let n=0;n<30;n++){
  const modal=hookValues[6];hookValues[6]={...modal,form:{...modal.form,note:'Typing '+n,lines:modal.form.lines.map(line=>({...line,qty:n+1}))}};
- renderWi();assert.equal(memoValues[1].value,1000);
+ renderWi();assert.equal(memoValues[1].value.net,1000);
 }
 assert.equal(client.projectCalls,2,'Thirty quantity/note changes must not rerun the ledger projection');
 hookValues[6]={...hookValues[6],form:{...hookValues[6].form,date:'30/11/2026'}};renderWi();
-assert.equal(client.projectCalls,3);assert.equal(memoValues[1].value,0,'Changing invoice date must recalculate its historical balance');
+assert.equal(client.projectCalls,3);assert.equal(memoValues[1].value.net,0,'Changing invoice date must recalculate its historical balance');
 hookValues[6]={...hookValues[6],form:{...hookValues[6].form,date:'05/12/2026'}};renderWi();
-assert.equal(client.projectCalls,4);assert.equal(memoValues[1].value,1000);
+assert.equal(client.projectCalls,4);assert.equal(memoValues[1].value.net,1000);
 console.log('PASS: actual invoice component reuses projections for 30 quantity/note changes and recalculates correctly when the invoice date changes.');
 let refreshed=server.applyAction(typedState,{type:'party',payload:{name:'Other pharmacy',kind:'customer',area:'Test'}},actor);
 const otherParty=refreshed.parties.at(-1).id;
 refreshed=server.applyAction(refreshed,{type:'document',payload:{kind:'party_opening',date:'2026-12-01',party:otherParty,total:2000,reverse:false}},actor);
-hookValues[0]={state:refreshed,actor,version:2};renderWi();assert.equal(client.projectCalls,6);assert.equal(memoValues[1].value,1000);
-hookValues[6]={...hookValues[6],form:{...hookValues[6].form,party:otherParty}};renderWi();assert.equal(client.projectCalls,7);assert.equal(memoValues[1].value,2000,'Changing pharmacy must refresh its balance');
+hookValues[0]={state:refreshed,actor,version:2};renderWi();assert.equal(client.projectCalls,6);assert.equal(memoValues[1].value.net,1000);
+hookValues[6]={...hookValues[6],form:{...hookValues[6].form,party:otherParty}};renderWi();assert.equal(client.projectCalls,7);assert.equal(memoValues[1].value.net,2000,'Changing pharmacy must refresh its balance');
 console.log('PASS: refreshed saved data and switching pharmacies invalidate the prior-balance cache correctly.');
+// User-facing entry/save path: enter the full prior debt, keep return credit in
+// its read-only field, save through the real submit handler and inspect print.
+let separateUi=server.emptyState(actor);
+for(const [type,payload] of [['product',{name:'Split UI product',code:'SPLIT-UI',kind:'finished',unit:'piece',price:1000,publicPrice:2000,min:0,active:true}],['party',{name:'Split UI pharmacy',kind:'customer',area:'Test'}]])separateUi=server.applyAction(separateUi,{type,payload},actor);
+const separateParty=separateUi.parties[0].id,separateProduct=separateUi.products[0].id;
+separateUi=server.applyAction(separateUi,{type:'document',payload:{kind:'sale_return',salesWorkflow:true,date:'2026-12-02',party:separateParty,lines:[{product:separateProduct,qty:205,price:1000,publicPrice:2000}]}},actor);
+hookValues=[];memoValues=[];
+hookValues[0]={state:separateUi,actor,version:1};hookValues[5]='invoices';
+hookValues[6]={type:'sale',doc:null,form:{date:'05/12/2026',party:separateParty,rep:'',distributor:'',paymentPreference:'',lines:[{product:separateProduct,qty:1000,price:1000,publicPrice:2000,bonus:0}],discountMode:'amount',discountValue:'',includePreviousBalance:true,legacyBalance:'',legacyBalanceTouched:false,note:''}};
+let submitted;
+const uiTransport={async save(version,action){assert.equal(version,hookValues[0].version);submitted=action;const state=server.applyAction(hookValues[0].state,action,actor);server.validateState(state);return {...hookValues[0],version:version+1,state};}};
+function renderSeparateUi(){hookSlot=0;memoSlot=0;return client.Wi({transport:uiTransport,onLock:()=>{}});}
+function uiNodes(node){if(node==null||typeof node!=='object')return [];if(Array.isArray(node))return node.flatMap(uiNodes);return [node,...uiNodes(node.props?.children)];}
+function balanceInput(tree,label){const field=uiNodes(tree).find(node=>node.type===client.KabField&&node.props.label===label);assert.ok(field,'Missing field '+label);return uiNodes(field).find(node=>node.type===client.KabInput);}
+let uiTree=renderSeparateUi();
+assert.equal(balanceInput(uiTree,'الرصيد السابق').props.value,'0');
+assert.equal(balanceInput(uiTree,'رصيد المرتجعات').props.value,'205,000');
+assert.equal(balanceInput(uiTree,'رصيد المرتجعات').props.readOnly,true);
+balanceInput(uiTree,'الرصيد السابق').props.onChange('905,000');uiTree=renderSeparateUi();
+assert.equal(balanceInput(uiTree,'الرصيد السابق').props.value,'905,000');
+assert.equal(balanceInput(uiTree,'رصيد المرتجعات').props.value,'205,000');
+const summary=uiNodes(uiTree).find(node=>node.props?.className==='k5-wide k5-invoice-totals');
+assert.ok(uiNodes(summary).some(node=>node.type==='bdi'&&node.props.children.includes('1,700,000')));
+await uiNodes(uiTree).find(node=>node.type==='form').props.onSubmit({preventDefault(){}});
+assert.equal(submitted.type,'sale_with_separate_prior_balance');assert.equal(submitted.payload.previousBalance,'905,000');
+assert.equal(hookValues[6],null,'Only close the form after successful save');
+let savedSplit=hookValues[0].state;
+const savedSale=savedSplit.docs.find(doc=>doc.kind==='sale');
+const savedBill=server.projectState(savedSplit).bills.get(savedSale.id);
+assert.equal(savedBill.previousBalance,700000);
+assert.equal(savedBill.previousReturnCredits.reduce((sum,lot)=>sum+lot.amount,0),205000);
+const savedPaper=print.kabInvoicePaper(savedSale,savedBill);
+assert.ok(savedPaper.textContent.includes('905,000'));assert.ok(savedPaper.textContent.includes('-205,000'));assert.ok(savedPaper.textContent.includes('1,700,000'));
+hookValues[6]={type:'sale',doc:savedSale,form:client.kabExistingSale(savedSale,savedSplit.products)};
+uiTree=renderSeparateUi();assert.equal(balanceInput(uiTree,'الرصيد السابق').props.value,'905,000');assert.equal(balanceInput(uiTree,'رصيد المرتجعات').props.value,'205,000');
+const withoutPrior={...hookValues[6],form:{...hookValues[6].form,includePreviousBalance:false}};hookValues[6]=withoutPrior;
+uiTree=renderSeparateUi();assert.equal(balanceInput(uiTree,'الرصيد السابق').props.disabled,true);assert.equal(balanceInput(uiTree,'رصيد المرتجعات').props.value,'0');
+console.log('PASS: real form fields, separate read-only return balance, 905000 entry, 1700000 preview, real submit/server save, reopened invoice and matching print; disabling previous balance excludes both components.');
+
+const storedSplit=decodeState([...encodeState(savedSplit).values()]);
+assert.deepEqual(JSON.parse(JSON.stringify(storedSplit)),JSON.parse(JSON.stringify(savedSplit)));
+const storedBill=server.projectState(storedSplit).bills.get(savedSale.id);
+assert.equal(storedBill.previousBalance,700000);assert.equal(storedBill.previousReturnCredits.reduce((sum,lot)=>sum+lot.amount,0),205000);
+console.log('PASS: separate-balance correction metadata survives the real record encoding/decoding storage round-trip.');
